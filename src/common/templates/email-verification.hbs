@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="format-detection" content="telephone=no,date=no,address=no,email=no,url=no">
+    <title>Verify Your Email Address</title>
+    <!--[if mso]>
+    <noscript>
+        <xml>
+            <o:OfficeDocumentSettings>
+                <o:AllowPNG/>
+                <o:PixelsPerInch>96</o:PixelsPerInch>
+            </o:OfficeDocumentSettings>
+        </xml>
+    </noscript>
+    <![endif]-->
+    <!--[if gte mso 9]>
+    <style type="text/css">
+        table { border-collapse: collapse; }
+        .outlook-group-fix { width: 100%; }
+    </style>
+    <![endif]-->
+    <style type="text/css">
+        /* Reset styles for email clients */
+        body, table, td, p, a, li, blockquote {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+        table, td {
+            mso-table-lspace: 0pt;
+            mso-table-rspace: 0pt;
+        }
+        img {
+            -ms-interpolation-mode: bicubic;
+            border: 0;
+            height: auto;
+            line-height: 100%;
+            outline: none;
+            text-decoration: none;
+            max-width: 100%;
+            display: block;
+        }
+        
+        /* Outlook-specific image fixes */
+        .logo-img {
+            width: 200px !important;
+            height: 80px !important;
+            max-width: 200px !important;
+            max-height: 80px !important;
+        }
+        
+        .footer-logo-img {
+            width: 100px !important;
+            height: auto !important;
+            max-width: 100px !important;
+            max-height: 40px !important;
+        }
+        
+        /* MSO-specific styles for Outlook */
+        <!--[if mso]>
+        <style type="text/css">
+            .logo-container {
+                mso-line-height-rule: exactly;
+            }
+            .logo-container img {
+                mso-margin-top-alt: 0;
+                mso-margin-bottom-alt: 0;
+                mso-line-height-rule: exactly;
+            }
+            img {
+                -ms-interpolation-mode: bicubic;
+                border: 0;
+                height: auto;
+                line-height: 100%;
+                outline: none;
+                text-decoration: none;
+                max-width: 100%;
+                display: block;
+                mso-line-height-rule: exactly;
+                mso-margin-top-alt: 0;
+                mso-margin-bottom-alt: 0;
+                mso-padding-alt: 0;
+            }
+        </style>
+        <![endif]-->
+        
+    </style>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f8f9fa;">
+    <!--[if mso | IE]>
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #f8f9fa;">
+        <tr>
+            <td>
+    <![endif]-->
+    
+    <div class="email-container">
+<!-- Logo -->
+<!--[if mso]>
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin: 30px 0 40px 0;">
+    <tr>
+        <td align="center" style="padding: 20px 0 30px 0; text-align: center;">
+            <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin: 0 auto;">
+                <tr>
+                    <td align="center" style="padding: 0;">
+                        <img src="{{logoUrl}}" alt="QuoteCheckIt.com" width="180" 
+                             style="width:180px; height:auto; max-width:180px; display:block; border:0; outline:none; text-decoration:none; mso-line-height-rule:exactly;">
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+<![endif]-->
+<!--[if !mso]><!-->
+<div style="text-align: center; margin: 30px 0 20px 0; padding-top: 20px;">
+    <img src="{{logoUrl}}" alt="QuoteCheckIt.com" border="0" 
+         style="display:block; width:160px; height:auto; max-width:160px; margin:0 auto; outline:none; text-decoration:none;">
+</div>
+<!--<![endif]-->
+
+        
+        <!--[if mso]>
+        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+            <tr>
+                <td align="center">
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="600" style="max-width: 600px;">
+                        <tr>
+                            <td>
+        <![endif]-->
+        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 600px; margin: 0 auto;">
+            <tr>
+                <td>
+                    <div class="email-wrapper">
+                        <!-- Header -->
+                        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                            <tr>
+                                <td class="header" style="background-color: #D82F44; color: #ffffff; padding: 30px 20px; text-align: center;">
+                                    <h1 style="margin: 0; font-size: 28px; font-weight: 300; color: #ffffff;">{{#if isAdminVendorInvite}}Set Up Your Account{{else}}Welcome!{{/if}}</h1>
+                                </td>
+                            </tr>
+                        </table>
+                        
+                        <!-- Content -->
+                        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                            <tr>
+                                <td class="content" style="padding: 40px 30px; background-color: #ffffff;">
+                                    <div class="greeting" style="font-size: 20px; color: #000000; margin-bottom: 20px; font-weight: normal;">Hi {{firstName}} {{lastName}},</div>
+                                    
+                                    {{#if isAdminVendorInvite}}
+                                    <div class="message" style="font-size: 16px; color: #333333; margin-bottom: 30px; line-height: 1.8;">
+                                        You have been invited to join <span class="brand-text" style="color: #D82F44; font-weight: bold;">QuoteCheckIt.com</span> as a vendor. 
+                                        Click the button below to set your password and activate your account.
+                                    </div>
+                                    {{else}}
+                                    <div class="message" style="font-size: 16px; color: #333333; margin-bottom: 30px; line-height: 1.8;">
+                                        Thank you for signing up for <span class="brand-text" style="color: #D82F44; font-weight: bold;">QuoteCheckIt.com</span>! To complete your registration and activate your account, 
+                                        please verify your email address by clicking the button below.
+                                    </div>
+                                    {{/if}}
+                                    
+                                    <!-- Button Container -->
+                                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin: 30px 0;">
+                                        <tr>
+                                            <td style="text-align: center;">
+                                                <!--[if mso]>
+                                                <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="{{verificationUrl}}" style="height:50px;v-text-anchor:middle;width:200px;" arcsize="25%" stroke="f" fillcolor="#D82F44">
+                                                    <w:anchorlock/>
+                                                    <center style="color:#ffffff;font-family:Arial,sans-serif;font-size:18px;font-weight:600;">{{#if isAdminVendorInvite}}Set My Password{{else}}Verify My Email{{/if}}</center>
+                                                </v:roundrect>
+                                                <![endif]-->
+                                                <!--[if !mso]><!-->
+                                                <a href="{{verificationUrl}}" class="verify-button" style="display: inline-block; background-color: #D82F44; color: #ffffff; padding: 15px 40px; text-decoration: none; border-radius: 25px; font-size: 18px; font-weight: 600; mso-padding-alt: 0;">{{#if isAdminVendorInvite}}Set My Password{{else}}Verify My Email{{/if}}</a>
+                                                <!--<![endif]-->
+                                            </td>
+                                        </tr>
+                                    </table>
+                                    
+                                    {{#unless isAdminVendorInvite}}
+                                    <div class="expiry-info" style="background-color: #f8f9fa; border: 2px solid #D82F44; padding: 15px; border-radius: 5px; margin: 20px 0; color: #000000;">
+                                        <strong style="color: #D82F44;">⏰ Time Sensitive:</strong> This verification link will expire in <strong style="color: #D82F44;">1 hour</strong> for security reasons.
+                                    </div>
+                                    {{/unless}}
+                                    
+                                    <div class="warning" style="background-color: #fff3cd; border: 1px solid #ffeaa7; padding: 20px; border-radius: 5px; margin: 25px 0;">
+                                        <strong style="color: #856404;">🔒 Security Notice:</strong> 
+                                        <p style="margin: 0; color: #856404;">If you didn't create an account with <span class="brand-text" style="color: #D82F44; font-weight: bold;">QuoteCheckIt.com</span>, please ignore this email. 
+                                        Your email address will not be used for any purpose.</p>
+                                    </div>
+                                    
+                                    <div class="message" style="font-size: 16px; color: #333333; margin-bottom: 30px; line-height: 1.8;">
+                                        Best regards,<br>
+                                        <strong>The <span class="brand-text" style="color: #D82F44; font-weight: bold;">QuoteCheckIt.com</span> Team</strong>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                        
+<!-- Footer -->
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+    <tr>
+        <td class="footer" style="background-color: #000000; padding: 20px; text-align: center; color: #ffffff; font-size: 14px;">
+            <div style="margin-bottom: 15px;">
+                <!--[if mso]>
+                <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                    <tr>
+                        <td align="center" style="padding: 0;">
+                            <img src="{{logoUrl}}" alt="QuoteCheckIt.com" width="100" 
+                                 style="width:100px; height:auto; max-width:100px; display:block; border:0; outline:none; text-decoration:none; mso-line-height-rule:exactly;">
+                        </td>
+                    </tr>
+                </table>
+                <![endif]-->
+                <!--[if !mso]><!-->
+                <img src="{{logoUrl}}" alt="QuoteCheckIt.com" class="footer-logo-img" 
+                     style="width:100px; height:auto; max-width:100px; display:block; margin:0 auto; border:0; outline:none; text-decoration:none;">
+                <!--<![endif]-->
+            </div>
+            <p class="footer-text" style="color: #cccccc; margin: 5px 0;">This is an automated email. Please do not reply to this message.</p>
+            <p class="footer-text" style="color: #cccccc; margin: 5px 0;">&copy; {{currentYear}} QuoteCheckIt.com. All rights reserved.</p>
+        </td>
+    </tr>
+</table>
+
+        <!--[if mso]>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+        <![endif]-->
+    </div>
+    
+    <!--[if mso | IE]>
+            </td>
+        </tr>
+    </table>
+    <![endif]-->
+</body>
+</html>

@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Subscription & Payment Method Testing</title>
+    <script src="https://js.stripe.com/v3/"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 20px;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .header {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+      }
+
+      .header h1 {
+        color: #2d3748;
+        margin-bottom: 10px;
+      }
+
+      .header p {
+        color: #718096;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 20px;
+        margin-bottom: 20px;
+      }
+
+      .card {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .card h2 {
+        color: #2d3748;
+        margin-bottom: 15px;
+        font-size: 20px;
+        border-bottom: 2px solid #667eea;
+        padding-bottom: 10px;
+      }
+
+      .form-group {
+        margin-bottom: 15px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 5px;
+        color: #4a5568;
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        font-size: 14px;
+        transition: border-color 0.3s;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        border-color: #667eea;
+      }
+
+      button {
+        width: 100%;
+        padding: 12px;
+        background: #667eea;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s;
+        margin-top: 10px;
+      }
+
+      button:hover {
+        background: #5568d3;
+      }
+
+      button:disabled {
+        background: #cbd5e0;
+        cursor: not-allowed;
+      }
+
+      .btn-danger {
+        background: #f56565;
+      }
+
+      .btn-danger:hover {
+        background: #e53e3e;
+      }
+
+      .btn-success {
+        background: #48bb78;
+      }
+
+      .btn-success:hover {
+        background: #38a169;
+      }
+
+      .btn-secondary {
+        background: #718096;
+      }
+
+      .btn-secondary:hover {
+        background: #4a5568;
+      }
+
+      .result {
+        margin-top: 15px;
+        padding: 15px;
+        border-radius: 6px;
+        font-size: 13px;
+        max-height: 300px;
+        overflow-y: auto;
+      }
+
+      .result.success {
+        background: #c6f6d5;
+        border: 1px solid #48bb78;
+        color: #22543d;
+      }
+
+      .result.error {
+        background: #fed7d7;
+        border: 1px solid #f56565;
+        color: #742a2a;
+      }
+
+      .result pre {
+        white-space: pre-wrap;
+        word-wrap: break-word;
+      }
+
+      #card-element {
+        padding: 12px;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        background: white;
+      }
+
+      .card-list {
+        margin-top: 15px;
+      }
+
+      .card-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        margin-bottom: 10px;
+        background: #f7fafc;
+      }
+
+      .card-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .card-icon {
+        font-size: 24px;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+
+      .badge.default {
+        background: #c6f6d5;
+        color: #22543d;
+      }
+
+      .card-actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      .card-actions button {
+        width: auto;
+        padding: 6px 12px;
+        font-size: 12px;
+        margin: 0;
+      }
+
+      .info-box {
+        background: #ebf8ff;
+        border: 1px solid #90cdf4;
+        padding: 15px;
+        border-radius: 6px;
+        margin-bottom: 15px;
+        font-size: 13px;
+        color: #2c5282;
+      }
+
+      .test-cards {
+        background: #fffaf0;
+        border: 1px solid #fbd38d;
+        padding: 15px;
+        border-radius: 6px;
+        margin-top: 15px;
+        font-size: 12px;
+      }
+
+      .test-cards h4 {
+        color: #744210;
+        margin-bottom: 8px;
+      }
+
+      .test-cards code {
+        background: #fed7aa;
+        padding: 2px 6px;
+        border-radius: 3px;
+        font-family: monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <div class="header">
+        <h1>🚀 Subscription & Payment Testing Dashboard</h1>
+        <p>Test all subscription management and payment method features</p>
+      </div>
+
+      <!-- Configuration -->
+      <div class="card">
+        <h2>⚙️ Configuration</h2>
+        <div class="form-group">
+          <label>API Base URL</label>
+          <input
+            type="text"
+            id="apiUrl"
+            value="http://174.138.72.184:4545/api"
+            placeholder="http://174.138.72.184:4545/api"
+          />
+        </div>
+        <div class="form-group">
+          <label>JWT Token</label>
+          <input
+            type="text"
+            id="jwtToken"
+            placeholder="Paste your JWT token here"
+          />
+        </div>
+        <div class="form-group">
+          <label>Stripe Publishable Key</label>
+          <input
+            type="text"
+            id="stripeKey"
+            placeholder="pk_test_..."
+          />
+          <small style="color: #718096; font-size: 12px; display: block; margin-top: 5px;">
+            ℹ️ <strong>Why required?</strong> Stripe.js needs this to securely send card details directly to Stripe (card never touches your server - PCI compliant).
+            <br>Get from: <a href="https://dashboard.stripe.com/test/apikeys" target="_blank">Stripe Dashboard</a>
+            <br>Note: ZIP code is disabled for simpler testing.
+          </small>
+        </div>
+        <button onclick="saveConfig()">Save Configuration</button>
+      </div>
+
+      <div class="grid">
+        <!-- Current Subscription -->
+        <div class="card">
+          <h2>📊 Current Subscription</h2>
+          <button onclick="getCurrentSubscription()">Get Current Subscription</button>
+          <div id="currentSubResult"></div>
+        </div>
+
+        <!-- Available Plans -->
+        <div class="card">
+          <h2>📋 Available Plans</h2>
+          <button onclick="getPlans()">Get All Plans</button>
+          <div id="plansResult"></div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <!-- Upgrade Subscription -->
+        <div class="card">
+          <h2>⬆️ Upgrade Subscription</h2>
+          <div class="info-box">
+            <strong>Note:</strong> New plan must be MORE expensive than current plan
+          </div>
+          <div class="form-group">
+            <label>New Price ID (Higher Price)</label>
+            <input
+              type="text"
+              id="upgradepriceId"
+              placeholder="price_1234567890"
+            />
+          </div>
+          <button onclick="upgradeSubscription()">Upgrade Subscription</button>
+          <div id="upgradeResult"></div>
+        </div>
+
+        <!-- Downgrade Subscription -->
+        <div class="card">
+          <h2>⬇️ Downgrade Subscription</h2>
+          <div class="info-box">
+            <strong>Note:</strong> New plan must be LESS expensive than current plan. Change takes effect at period end.
+          </div>
+          <div class="form-group">
+            <label>New Price ID (Lower Price)</label>
+            <input
+              type="text"
+              id="downgradepriceId"
+              placeholder="price_0987654321"
+            />
+          </div>
+          <button onclick="downgradeSubscription()">
+            Downgrade Subscription
+          </button>
+          <div id="downgradeResult"></div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <!-- Cancel Subscription -->
+        <div class="card">
+          <h2>❌ Cancel Subscription at Period End</h2>
+          <div class="info-box">
+            <strong>Note:</strong> Your subscription will remain active until the end of the current billing period. You will then be automatically moved to the Free Plan.
+          </div>
+          <button class="btn-danger" onclick="cancelSubscription()">
+            Cancel Subscription
+          </button>
+          <div id="cancelResult"></div>
+        </div>
+
+        <!-- Reactivate Subscription -->
+        <div class="card">
+          <h2>🔄 Reactivate Subscription</h2>
+          <div class="info-box">
+            <strong>Note:</strong> Only works for subscriptions set to cancel at period end
+          </div>
+          <button class="btn-success" onclick="reactivateSubscription()">
+            Reactivate Subscription
+          </button>
+          <div id="reactivateResult"></div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <!-- Cancel Scheduled Downgrade -->
+        <div class="card">
+          <h2>↩️ Cancel Scheduled Downgrade</h2>
+          <div class="info-box">
+            <strong>Note:</strong> If you've scheduled a downgrade to a lower plan, you can cancel it before it takes effect at the end of your billing period. This will keep you on your current plan.
+          </div>
+          <button class="btn-danger" onclick="cancelScheduledDowngrade()">
+            Cancel Scheduled Downgrade
+          </button>
+          <div id="cancelDowngradeResult"></div>
+        </div>
+      </div>
+
+      <!-- Payment Methods Section -->
+      <div class="card">
+        <h2>💳 Payment Methods Management</h2>
+
+        <!-- List Payment Methods -->
+        <div style="margin-bottom: 20px">
+          <button onclick="listPaymentMethods()">Refresh Payment Methods</button>
+          <div id="paymentMethodsList" class="card-list"></div>
+        </div>
+
+        <!-- Add New Card -->
+        <div style="border-top: 2px solid #e2e8f0; padding-top: 20px">
+          <h3 style="margin-bottom: 15px; color: #2d3748">Add New Card</h3>
+          
+          <div class="test-cards">
+            <h4>🧪 Stripe Test Cards:</h4>
+            <p><code>4242 4242 4242 4242</code> - Success</p>
+            <p><code>4000 0000 0000 0002</code> - Declined</p>
+            <p><code>4000 0000 0000 0069</code> - Expired</p>
+            <p><strong>CVC:</strong> Any 3 digits (e.g., 123) | <strong>Exp:</strong> Any future date (e.g., 12/26)</p>
+          </div>
+
+          <form id="payment-form" style="margin-top: 15px">
+            <div class="form-group">
+              <label>Cardholder Name</label>
+              <input
+                type="text"
+                id="cardholder-name"
+                placeholder="John Doe"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Card Information</label>
+              <div id="card-element"></div>
+            </div>
+
+            <div class="form-group">
+              <label>
+                <input type="checkbox" id="setAsDefault" />
+                Set as default payment method
+              </label>
+            </div>
+
+            <button type="submit" id="submit-card" class="btn-success">
+              Add Card
+            </button>
+
+            <div id="card-errors" class="result error" style="display: none"></div>
+            <div id="card-success" class="result success" style="display: none"></div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Response Log -->
+      <div class="card">
+        <h2>📝 Response Log</h2>
+        <button class="btn-secondary" onclick="clearLog()">Clear Log</button>
+        <div id="responseLog" style="margin-top: 15px"></div>
+      </div>
+    </div>
+
+    <script>
+      let stripe;
+      let elements;
+      let cardElement;
+
+      // Configuration
+      let config = {
+        apiUrl: "http://174.138.72.184:4545/api",
+        jwtToken: "",
+        stripeKey: "",
+      };
+
+      // Load config from localStorage
+      function loadConfig() {
+        const saved = localStorage.getItem("testConfig");
+        if (saved) {
+          config = JSON.parse(saved);
+          document.getElementById("apiUrl").value = config.apiUrl;
+          document.getElementById("jwtToken").value = config.jwtToken;
+          document.getElementById("stripeKey").value = config.stripeKey;
+
+          // Initialize Stripe if key exists
+          if (config.stripeKey) {
+            initializeStripe(config.stripeKey);
+          }
+        }
+      }
+
+      function saveConfig() {
+        config.apiUrl = document.getElementById("apiUrl").value;
+        config.jwtToken = document.getElementById("jwtToken").value;
+        config.stripeKey = document.getElementById("stripeKey").value;
+
+        localStorage.setItem("testConfig", JSON.stringify(config));
+        alert("✅ Configuration saved!");
+
+        // Initialize Stripe
+        if (config.stripeKey) {
+          initializeStripe(config.stripeKey);
+        }
+      }
+
+      function initializeStripe(publishableKey) {
+        try {
+          stripe = Stripe(publishableKey);
+          elements = stripe.elements();
+          
+          // Remove old card element if exists
+          if (cardElement) {
+            cardElement.unmount();
+          }
+          
+          // Create new card element (without ZIP code)
+          cardElement = elements.create("card", {
+            hidePostalCode: true,
+            style: {
+              base: {
+                fontSize: "16px",
+                color: "#32325d",
+                fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif",
+                "::placeholder": {
+                  color: "#aab7c4",
+                },
+              },
+              invalid: {
+                color: "#fa755a",
+              },
+            },
+          });
+          
+          cardElement.mount("#card-element");
+          logResponse("✅ Stripe initialized successfully", "success");
+        } catch (error) {
+          logResponse("❌ Failed to initialize Stripe: " + error.message, "error");
+        }
+      }
+
+      // Helper function for API calls
+      async function apiCall(endpoint, method = "GET", body = null) {
+        if (!config.jwtToken) {
+          throw new Error("Please set JWT token in configuration");
+        }
+
+        const options = {
+          method,
+          headers: {
+            Authorization: `Bearer ${config.jwtToken}`,
+            "Content-Type": "application/json",
+          },
+        };
+
+        if (body) {
+          options.body = JSON.stringify(body);
+        }
+
+        const response = await fetch(`${config.apiUrl}${endpoint}`, options);
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.message || "Request failed");
+        }
+
+        return data;
+      }
+
+      // Log responses
+      function logResponse(message, type = "success") {
+        const log = document.getElementById("responseLog");
+        const timestamp = new Date().toLocaleTimeString();
+        const entry = document.createElement("div");
+        entry.className = `result ${type}`;
+        entry.innerHTML = `<strong>[${timestamp}]</strong><br>${
+          typeof message === "string" ? message : JSON.stringify(message, null, 2)
+        }`;
+        log.insertBefore(entry, log.firstChild);
+      }
+
+      function clearLog() {
+        document.getElementById("responseLog").innerHTML = "";
+      }
+
+      function showResult(elementId, data, isError = false) {
+        const element = document.getElementById(elementId);
+        element.className = `result ${isError ? "error" : "success"}`;
+        element.innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+        element.style.display = "block";
+        logResponse(data, isError ? "error" : "success");
+      }
+
+      // ==================== Subscription Functions ====================
+
+      async function getCurrentSubscription() {
+        try {
+          const data = await apiCall("/subscription/current");
+          showResult("currentSubResult", data);
+        } catch (error) {
+          showResult("currentSubResult", { error: error.message }, true);
+        }
+      }
+
+      async function getPlans() {
+        try {
+          const data = await apiCall("/subscription/plans");
+          showResult("plansResult", data);
+        } catch (error) {
+          showResult("plansResult", { error: error.message }, true);
+        }
+      }
+
+      async function upgradeSubscription() {
+        const priceId = document.getElementById("upgradepriceId").value;
+        if (!priceId) {
+          alert("Please enter a price ID");
+          return;
+        }
+
+        try {
+          const data = await apiCall("/subscription/upgrade", "POST", {
+            price_id: priceId,
+          });
+          showResult("upgradeResult", data);
+        } catch (error) {
+          showResult("upgradeResult", { error: error.message }, true);
+        }
+      }
+
+      async function downgradeSubscription() {
+        const priceId = document.getElementById("downgradepriceId").value;
+        if (!priceId) {
+          alert("Please enter a price ID");
+          return;
+        }
+
+        try {
+          const data = await apiCall("/subscription/downgrade", "POST", {
+            price_id: priceId,
+          });
+          showResult("downgradeResult", data);
+        } catch (error) {
+          showResult("downgradeResult", { error: error.message }, true);
+        }
+      }
+
+      async function cancelSubscription() {
+        if (!confirm('Are you sure you want to cancel at period end? Your subscription will remain active until the end of the current billing period.')) {
+          return;
+        }
+
+        try {
+          const data = await apiCall("/subscription/cancel", "POST", {});
+          showResult("cancelResult", data);
+        } catch (error) {
+          showResult("cancelResult", { error: error.message }, true);
+        }
+      }
+
+      async function reactivateSubscription() {
+        try {
+          const data = await apiCall("/subscription/reactivate", "POST");
+          showResult("reactivateResult", data);
+        } catch (error) {
+          showResult("reactivateResult", { error: error.message }, true);
+        }
+      }
+
+      async function cancelScheduledDowngrade() {
+        if (!confirm('Are you sure you want to cancel your scheduled downgrade? You will keep your current plan.')) {
+          return;
+        }
+
+        try {
+          const data = await apiCall("/subscription/cancel-downgrade", "POST");
+          showResult("cancelDowngradeResult", data);
+        } catch (error) {
+          showResult("cancelDowngradeResult", { error: error.message }, true);
+        }
+      }
+
+      // ==================== Payment Method Functions ====================
+
+      async function listPaymentMethods() {
+        try {
+          const data = await apiCall("/subscription/payment-methods");
+          
+          const listDiv = document.getElementById("paymentMethodsList");
+          listDiv.innerHTML = "";
+
+          if (data.data.payment_methods.length === 0) {
+            listDiv.innerHTML = '<p style="text-align:center; color:#718096; padding:20px;">No payment methods saved</p>';
+            return;
+          }
+
+          data.data.payment_methods.forEach((pm) => {
+            const cardDiv = document.createElement("div");
+            cardDiv.className = "card-item";
+            
+            const cardBrand = pm.card?.brand || pm.type;
+            const cardLast4 = pm.card?.last4 || "****";
+            const expMonth = pm.card?.exp_month || "";
+            const expYear = pm.card?.exp_year || "";
+
+            cardDiv.innerHTML = `
+              <div class="card-info">
+                <div class="card-icon">💳</div>
+                <div>
+                  <div style="font-weight: 600; text-transform: capitalize;">${cardBrand} •••• ${cardLast4}</div>
+                  <div style="font-size: 12px; color: #718096;">Expires ${expMonth}/${expYear}</div>
+                  ${pm.is_default ? '<span class="badge default">Default</span>' : ''}
+                </div>
+              </div>
+              <div class="card-actions">
+                ${!pm.is_default ? `<button onclick="setDefaultPaymentMethod('${pm.id}')">Set Default</button>` : ''}
+                <button class="btn-danger" onclick="removePaymentMethod('${pm.id}')" ${pm.is_default ? 'disabled' : ''}>Remove</button>
+              </div>
+            `;
+            
+            listDiv.appendChild(cardDiv);
+          });
+
+          logResponse("✅ Payment methods loaded", "success");
+        } catch (error) {
+          showResult("paymentMethodsList", { error: error.message }, true);
+        }
+      }
+
+      async function setDefaultPaymentMethod(paymentMethodId) {
+        try {
+          const data = await apiCall(
+            `/subscription/payment-methods/${paymentMethodId}/set-default`,
+            "POST"
+          );
+          logResponse("✅ Default payment method updated", "success");
+          listPaymentMethods(); // Refresh list
+        } catch (error) {
+          logResponse("❌ Error: " + error.message, "error");
+        }
+      }
+
+      async function removePaymentMethod(paymentMethodId) {
+        if (!confirm("Are you sure you want to remove this payment method?")) {
+          return;
+        }
+
+        try {
+          const data = await apiCall(
+            `/subscription/payment-methods/${paymentMethodId}`,
+            "DELETE"
+          );
+          logResponse("✅ Payment method removed", "success");
+          listPaymentMethods(); // Refresh list
+        } catch (error) {
+          logResponse("❌ Error: " + error.message, "error");
+        }
+      }
+
+      // ==================== Add Card with Stripe.js ====================
+
+      document.addEventListener("DOMContentLoaded", () => {
+        loadConfig();
+
+        const form = document.getElementById("payment-form");
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+
+          if (!stripe || !cardElement) {
+            alert("Please configure Stripe publishable key first!");
+            return;
+          }
+
+          const submitButton = document.getElementById("submit-card");
+          const errorDiv = document.getElementById("card-errors");
+          const successDiv = document.getElementById("card-success");
+
+          submitButton.disabled = true;
+          submitButton.textContent = "Adding Card...";
+          errorDiv.style.display = "none";
+          successDiv.style.display = "none";
+
+          try {
+            // Step 1: Create setup intent
+            const setupIntentResponse = await apiCall(
+              "/subscription/payment-methods/setup-intent",
+              "POST"
+            );
+
+            const clientSecret = setupIntentResponse.data.client_secret;
+
+            // Step 2: Confirm setup intent with card details
+            const { setupIntent, error } = await stripe.confirmCardSetup(
+              clientSecret,
+              {
+                payment_method: {
+                  card: cardElement,
+                  billing_details: {
+                    name: document.getElementById("cardholder-name").value,
+                  },
+                },
+              }
+            );
+
+            if (error) {
+              errorDiv.textContent = error.message;
+              errorDiv.style.display = "block";
+              logResponse("❌ Card error: " + error.message, "error");
+            } else {
+              // Success! Card is automatically attached by Stripe
+              successDiv.innerHTML = `<strong>✅ Card Added Successfully!</strong><br>Payment Method ID: ${setupIntent.payment_method}<br><br>The card is now saved and will appear in the list shortly.`;
+              successDiv.style.display = "block";
+              
+              logResponse(
+                "✅ Card added successfully! ID: " + setupIntent.payment_method,
+                "success"
+              );
+
+              // Clear form
+              document.getElementById("cardholder-name").value = "";
+              cardElement.clear();
+              document.getElementById("setAsDefault").checked = false;
+
+              // Refresh payment methods list after 2 seconds (wait for webhook)
+              setTimeout(() => {
+                listPaymentMethods();
+              }, 2000);
+            }
+          } catch (error) {
+            errorDiv.textContent = error.message;
+            errorDiv.style.display = "block";
+            logResponse("❌ Error: " + error.message, "error");
+          } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = "Add Card";
+          }
+        });
+      });
+
+      // Auto-load payment methods on page load
+      window.addEventListener("load", () => {
+        if (config.jwtToken) {
+          setTimeout(() => {
+            listPaymentMethods();
+            getCurrentSubscription();
+          }, 500);
+        }
+      });
+    </script>
+  </body>
+</html>

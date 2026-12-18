@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="format-detection" content="telephone=no,date=no,address=no,email=no,url=no">
+  <title>QuoteCheckIt Payment Summary</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f8f9fa;">
+  <div style="max-width: 640px; margin: 0 auto; padding: 24px 16px; font-family: Arial, sans-serif; color: #333333;">
+    <!-- Logo -->
+    <div style="text-align: center; margin-bottom: 24px;">
+      <img src="{{logoUrl}}" alt="QuoteCheckIt.com" style="width: 160px; height: auto; border: 0; outline: none; text-decoration: none;" />
+    </div>
+
+    <!-- Header -->
+    <div style="background-color: #28a745; color: #ffffff; padding: 20px; text-align: center; border-radius: 4px 4px 0 0;">
+      <h1 style="margin: 0; font-size: 22px; font-weight: 400;">
+        Quote Approved & Payment Summary
+      </h1>
+    </div>
+
+    <!-- Body -->
+    <div style="background-color: #ffffff; padding: 24px 20px 28px 20px; border: 1px solid #e2e6ea; border-top: none; border-radius: 0 0 4px 4px;">
+      <p style="font-size: 16px; margin: 0 0 16px 0;">
+        Hi {{firstName}} {{lastName}},
+      </p>
+
+      <p style="font-size: 14px; line-height: 1.7; margin: 0 0 18px 0;">
+        Your project quote has been approved and payments have been processed successfully.
+        Below is a detailed breakdown of the original quote, the approved vendor quote, your savings, and the QuoteCheckIt fees.
+      </p>
+
+      <!-- Project details -->
+      <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse; margin-bottom: 16px;">
+        <tr>
+          <td style="font-size: 13px; padding: 4px 0; color: #555;">Service category:</td>
+          <td style="font-size: 13px; padding: 4px 0; text-align: right; color: #111;"><strong>{{serviceCategory}}</strong></td>
+        </tr>
+        <tr>
+          <td style="font-size: 13px; padding: 4px 0; color: #555;">Location (ZIP):</td>
+          <td style="font-size: 13px; padding: 4px 0; text-align: right; color: #111;"><strong>{{zipCode}}</strong></td>
+        </tr>
+        <tr>
+          <td style="font-size: 13px; padding: 4px 0; color: #555;">Vendor:</td>
+          <td style="font-size: 13px; padding: 4px 0; text-align: right; color: #111;"><strong>{{vendorBusinessName}}</strong></td>
+        </tr>
+      </table>
+
+      <!-- Price breakdown -->
+      <div style="background-color: #f8f9fa; border: 1px solid #dee2e6; padding: 14px 14px 6px 14px; border-radius: 4px; margin-bottom: 18px;">
+        <h3 style="margin: 0 0 10px 0; font-size: 15px; color: #111;">Pricing Breakdown</h3>
+        <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse;">
+          <tr>
+            <td style="font-size: 13px; padding: 4px 0; color: #555;">Original contractor quote:</td>
+            <td style="font-size: 13px; padding: 4px 0; text-align: right; color: #111;"><strong>{{originalTotal}}</strong></td>
+          </tr>
+          <tr>
+            <td style="font-size: 13px; padding: 4px 0; color: #555;">Approved vendor quote:</td>
+            <td style="font-size: 13px; padding: 4px 0; text-align: right; color: #111;"><strong>{{vendorTotal}}</strong></td>
+          </tr>
+          <tr>
+            <td style="font-size: 13px; padding: 4px 0; color: #555;">Total verified savings:</td>
+            <td style="font-size: 13px; padding: 4px 0; text-align: right; color: #28a745;"><strong>{{savings}}</strong></td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- Fee details -->
+      <div style="background-color: #fff3cd; border: 1px solid #ffeeba; padding: 14px 14px 6px 14px; border-radius: 4px; margin-bottom: 18px;">
+        <h3 style="margin: 0 0 10px 0; font-size: 15px; color: #856404;">QuoteCheckIt Fees (Capped at $100)</h3>
+        <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse;">
+          <tr>
+            <td style="font-size: 13px; padding: 4px 0; color: #555;">Customer success fee (10% of savings, capped at $100):</td>
+            <td style="font-size: 13px; padding: 4px 0; text-align: right; color: #111;"><strong>{{customerFee}}</strong></td>
+          </tr>
+          <tr>
+            <td style="font-size: 13px; padding: 4px 0; color: #555;">Vendor transaction fee (10% of contract, capped at $100):</td>
+            <td style="font-size: 13px; padding: 4px 0; text-align: right; color: #111;"><strong>{{vendorFee}}</strong></td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- Transaction IDs -->
+      <div style="background-color: #f8f9fa; border: 1px solid #dee2e6; padding: 14px; border-radius: 4px; margin-bottom: 18px;">
+        <h3 style="margin: 0 0 10px 0; font-size: 15px; color: #111;">Payment References</h3>
+        <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse;">
+          {{#if customerTransactionId}}
+          <tr>
+            <td style="font-size: 13px; padding: 4px 0; color: #555;">Customer fee transaction ID:</td>
+            <td style="font-size: 13px; padding: 4px 0; text-align: right; color: #111;"><strong>{{customerTransactionId}}</strong></td>
+          </tr>
+          {{/if}}
+          {{#if vendorTransactionId}}
+          <tr>
+            <td style="font-size: 13px; padding: 4px 0; color: #555;">Vendor fee transaction ID:</td>
+            <td style="font-size: 13px; padding: 4px 0; text-align: right; color: #111;"><strong>{{vendorTransactionId}}</strong></td>
+          </tr>
+          {{/if}}
+          <tr>
+            <td style="font-size: 13px; padding: 4px 0; color: #555;">Payment date:</td>
+            <td style="font-size: 13px; padding: 4px 0; text-align: right; color: #111;"><strong>{{paymentDate}}</strong></td>
+          </tr>
+        </table>
+      </div>
+
+      <p style="font-size: 14px; line-height: 1.7; margin: 0 0 16px 0;">
+        If you have any questions about this summary or your project, just reply to this email or contact our support team at any time.
+      </p>
+
+      <p style="font-size: 14px; line-height: 1.7; margin: 0;">
+        Best regards,<br />
+        <strong>The QuoteCheckIt.com Team</strong>
+      </p>
+    </div>
+
+    <!-- Footer -->
+    <div style="text-align: center; font-size: 11px; color: #999999; margin-top: 16px;">
+      <p style="margin: 2px 0;">This is an automated email. Please do not reply directly to this message.</p>
+      <p style="margin: 2px 0;">&copy; {{currentYear}} QuoteCheckIt.com. All rights reserved.</p>
+    </div>
+  </div>
+</body>
+</html>
+
+

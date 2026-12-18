@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quote Analysis Report - {{#if vendor_name}}{{vendor_name}}{{else}}{{defaultValue vendor_info.name "Quote"}}{{/if}}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333333;
+            background-color: #ffffff;
+            padding: 20px;
+        }
+
+        .report-container {
+            max-width: 210mm;
+            margin: 0 auto;
+            background: white;
+        }
+
+        .logo-wrapper {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .logo-image {
+            width: 180px;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #D82F44 0%, #B71C2C 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            page-break-inside: avoid;
+        }
+
+        .section-title {
+            background-color: #D82F44;
+            color: white;
+            padding: 12px 20px;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-left: 4px solid #D82F44;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #666;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 16px;
+            color: #333;
+        }
+
+        .score-container {
+            text-align: center;
+            padding: 30px;
+            background: #fff;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .scores-comparison {
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            gap: 0;
+            padding: 30px 20px 10px;
+            margin: 20px 0 0;
+        }
+
+        .score-column {
+            flex: 1;
+            text-align: center;
+            padding: 0 30px;
+            max-width: 50%;
+        }
+
+        .score-column-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .score-divider {
+            width: 1px;
+            background-color: #e9ecef;
+            align-self: stretch;
+            margin: 0 10px;
+        }
+
+        .score-pill {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        .score-circle {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .score-excellent { background: linear-gradient(135deg, #28a745 0%, #20c997 100%); }
+        .score-good { background: linear-gradient(135deg, #20c997 0%, #17a2b8 100%); }
+        .score-fair { background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%); }
+        .score-poor { background: linear-gradient(135deg, #dc3545 0%, #c82333 100%); }
+
+        .score-label {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            table-layout: fixed;
+        }
+
+        th {
+            background-color: #333;
+            color: white;
+            padding: 10px 8px;
+            font-weight: 600;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        /* Line Items Table Column Widths and Alignment */
+        table.line-items-table th:nth-child(1),
+        table.line-items-table td:nth-child(1) {
+            width: 40%; /* Item name */
+            text-align: left;
+        }
+        table.line-items-table td:nth-child(1) {
+            vertical-align: top; /* Allow multi-line descriptions */
+        }
+
+        table.line-items-table th:nth-child(2),
+        table.line-items-table td:nth-child(2) {
+            width: 8%; /* Quantity */
+            text-align: center;
+            vertical-align: middle;
+            padding: 8px 4px;
+        }
+
+        table.line-items-table th:nth-child(3),
+        table.line-items-table td:nth-child(3) {
+            width: 12%; /* Unit Price */
+            text-align: right;
+            vertical-align: middle;
+            padding: 8px 4px;
+        }
+
+        table.line-items-table th:nth-child(4),
+        table.line-items-table td:nth-child(4) {
+            width: 12%; /* Market Range */
+            text-align: right;
+            vertical-align: middle;
+            padding: 8px 4px;
+        }
+
+        table.line-items-table th:nth-child(5),
+        table.line-items-table td:nth-child(5) {
+            width: 10%; /* Total */
+            text-align: right;
+            vertical-align: middle;
+            padding: 8px 4px;
+        }
+
+        table.line-items-table th:nth-child(6),
+        table.line-items-table td:nth-child(6) {
+            width: 18%; /* Verdict */
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        /* Labor Items Table Column Widths and Alignment */
+        table.labor-items-table th:nth-child(1),
+        table.labor-items-table td:nth-child(1) {
+            width: 35%; /* Item name */
+            text-align: left;
+        }
+        table.labor-items-table td:nth-child(1) {
+            vertical-align: top; /* Allow multi-line descriptions */
+        }
+
+        table.labor-items-table th:nth-child(2),
+        table.labor-items-table td:nth-child(2) {
+            width: 8%; /* Hours */
+            text-align: center;
+            vertical-align: middle;
+            padding: 8px 4px;
+        }
+
+        table.labor-items-table th:nth-child(3),
+        table.labor-items-table td:nth-child(3) {
+            width: 12%; /* Hourly Rate */
+            text-align: right;
+            vertical-align: middle;
+            padding: 8px 4px;
+        }
+
+        table.labor-items-table th:nth-child(4),
+        table.labor-items-table td:nth-child(4) {
+            width: 18%; /* Market Range */
+            text-align: right;
+            vertical-align: middle;
+            padding: 8px 4px;
+        }
+
+        table.labor-items-table th:nth-child(5),
+        table.labor-items-table td:nth-child(5) {
+            width: 12%; /* Total */
+            text-align: right;
+            vertical-align: middle;
+            padding: 8px 4px;
+        }
+
+        table.labor-items-table th:nth-child(6),
+        table.labor-items-table td:nth-child(6) {
+            width: 15%; /* Verdict */
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        /* Fees and Taxes Items Table Column Widths and Alignment */
+        table.fees-taxes-table th:nth-child(1),
+        table.fees-taxes-table td:nth-child(1) {
+            width: 45%; /* Item name */
+            text-align: left;
+        }
+        table.fees-taxes-table td:nth-child(1) {
+            vertical-align: top; /* Allow multi-line descriptions */
+        }
+
+        table.fees-taxes-table th:nth-child(2),
+        table.fees-taxes-table td:nth-child(2) {
+            width: 30%; /* Fee Type */
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        table.fees-taxes-table th:nth-child(3),
+        table.fees-taxes-table td:nth-child(3) {
+            width: 25%; /* Amount */
+            text-align: right;
+            vertical-align: middle;
+        }
+
+        td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #e9ecef;
+            font-size: 13px;
+        }
+
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .verdict-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .verdict-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .verdict-fair { background-color: #d4edda; color: #155724; }
+        .verdict-overpriced { background-color: #f8d7da; color: #721c24; }
+        .verdict-underpriced { background-color: #d1ecf1; color: #0c5460; }
+        .verdict-excellent { background-color: #d4edda; color: #155724; }
+        .verdict-green { background-color: #d4edda; color: #155724; }
+        .verdict-blue { background-color: #d1ecf1; color: #0c5460; }
+        .verdict-yellow { background-color: #fff3cd; color: #856404; }
+        .verdict-orange { background-color: #ffe5b4; color: #7a3e00; }
+        .verdict-red { background-color: #f8d7da; color: #721c24; }
+          
+
+        .totals-section {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .totals-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .totals-row:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            font-size: 18px;
+            color: #D82F44;
+        }
+
+        .issues-list {
+            background-color: #fffbf0;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+
+        .issues-list ul {
+            margin-left: 20px;
+        }
+
+        .issues-list li {
+            margin-bottom: 8px;
+            color: #856404;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #e9ecef;
+            text-align: center;
+            color: #666;
+            font-size: 12px;
+        }
+
+        .brand-text {
+            color: #D82F44;
+            font-weight: 600;
+        }
+
+        .analysis-text {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            line-height: 1.8;
+        }
+
+        /* Quote Summary Grid */
+        .quote-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .summary-item {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #e9ecef;
+        }
+
+        .summary-item-highlight {
+            background-color: #fff3cd;
+            border-color: #ffc107;
+        }
+
+        .summary-label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .summary-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* Statistics Grid */
+        .statistics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-box {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #e9ecef;
+        }
+
+        .stat-box-highlight {
+            background-color: rgba(216, 47, 68, 0.05);
+            border: 2px solid #D82F44;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #666;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #D82F44;
+        }
+
+        /* Notes section - bordered box with red bullets (like Exclusions, Notes & Conditions) */
+        .notes-section {
+            margin-bottom: 30px;
+            page-break-inside: avoid;
+        }
+
+        .notes-section-inner {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 20px 24px;
+            background: #ffffff;
+        }
+
+        .notes-section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #111827;
+            margin: 0 0 10px 0;
+        }
+
+        .notes-section-intro {
+            font-size: 14px;
+            color: #4b5563;
+            line-height: 1.6;
+            margin: 0 0 16px 0;
+        }
+
+        .notes-bullet-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .notes-bullet-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #111827;
+            line-height: 1.6;
+        }
+
+        .notes-bullet-list li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 6px;
+            height: 6px;
+            background-color: #D82F44;
+            border-radius: 50%;
+        }
+
+        @media print {
+            body { padding: 0; }
+            .section { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="report-container">
+        {{#if logo_url}}
+        <div class="logo-wrapper">
+            <img src="{{logo_url}}" alt="QuoteCheckIt.com logo" class="logo-image">
+        </div>
+        {{/if}}
+        <!-- Header -->
+        <div class="header">
+            <h1>Quote Analysis Report</h1>
+            <p>Generated on {{generated_date}} | QuoteCheckIt.com</p>
+        </div>
+
+        <!-- Vendor Information -->
+        <div class="section">
+            <div class="section-title">Vendor Information</div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">Vendor Name</div>
+                    <div class="info-value">{{#if vendor_name}}{{vendor_name}}{{else}}{{defaultValue vendor_info.name "-"}}{{/if}}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Quote Date</div>
+                    <div class="info-value">{{defaultValue vendor_info.date "-"}}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Service Category</div>
+                    <div class="info-value">{{defaultValue vendor_info.service_category "-"}}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Location</div>
+                    <div class="info-value">{{defaultValue vendor_info.location "-"}}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Contact Information</div>
+                    <div class="info-value" style="font-size: 13px; line-height: 1.4;">
+                      {{#if vendor_info.formatted_contact}}
+                        {{{vendor_info.formatted_contact}}}
+                      {{else}}
+                        {{defaultValue vendor_info.contact_info "-"}}
+                      {{/if}}
+                    </div>
+                </div>
+                  
+                {{#if vendor_info.license_number}}
+                <div class="info-item">
+                    <div class="info-label">License Number</div>
+                    <div class="info-value">{{defaultValue vendor_info.license_number "-"}}</div>
+                </div>
+                {{/if}}
+            </div>
+        </div>
+
+        <!-- Fairness & Transparency Scores -->
+        <div class="section bg-white">
+            <div class="scores-comparison">
+                <div class="score-column">
+                    <h3 class="score-column-title">Fairness Score</h3>
+                    <div class="score-circle" style="background-color: {{getFairnessScoreBgColor color_code}}; color: {{getFairnessTextColor color_code}};">{{formatFairnessScore fairness_score}}%</div>
+                    <div class="score-pill" style="background-color: {{getFairnessBgColor color_code}}; color: {{getFairnessTextColor color_code}};">{{overall_verdict}}</div>
+                </div>
+                {{#if transparency_analysis}}
+                <div class="score-divider"></div>
+                <div class="score-column">
+                    <h3 class="score-column-title">Transparency Score</h3>
+                    <div class="score-circle" style="background-color: {{getFairnessScoreBgColor "orange"}}; color: {{getFairnessTextColor "orange"}};">{{formatFairnessScore transparency_analysis.transparency_score}}%</div>
+                    <div class="score-pill" style="background-color: {{getFairnessBgColor "orange"}}; color: {{getFairnessTextColor "orange"}};">Transparency</div>
+                </div>
+                {{/if}}
+            </div>
+
+            <div class="score-container" style="padding-top: 10px;">
+                <div class="analysis-text">{{defaultValue fairness_summary "No detailed analysis available"}}</div>
+                
+                {{#if (ne fairness_analysis.savings_potential null)}}
+                <div style="margin-top: 15px; padding: 15px; border-radius: 8px; background-color: {{#if (lt fairness_analysis.savings_potential 0)}}#d4edda{{else if (eq fairness_analysis.savings_potential 0)}}#d4edda{{else}}#f8d7da{{/if}}; border: 2px solid {{getSavingsColor fairness_analysis.savings_potential}};">
+                    <p style="font-size: 14px; font-weight: 600; color: {{getSavingsColor fairness_analysis.savings_potential}}; margin: 0; text-align: center; display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: nowrap;">
+                        <span>
+                            {{#if (eq fairness_analysis.savings_potential 0)}}
+                            Estimated Savings: $0.00
+                            {{else if (lt fairness_analysis.savings_potential 0)}}
+                            Estimated Savings: ${{formatSavingsLosses fairness_analysis.savings_potential}}
+                            {{else}}
+                            Estimated Losses: ${{formatSavingsLosses fairness_analysis.savings_potential}}
+                            {{/if}}
+                        </span>
+                    </p>
+                </div>
+                {{/if}}
+            </div>
+            
+            <!-- Proprietary Fairness Scale -->
+            <div style="border-top: 2px solid #e9ecef; padding-top: 25px; margin-top: 25px;">
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <h4 style="font-size: 16px; font-weight: 600; margin-bottom: 8px; color: #333;">Proprietary Fairness Scale</h4>
+                    <p style="font-size: 13px; color: #666; margin: 0;">How we determine pricing fairness</p>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; font-size: 13px; max-width: 500px; margin: 0 auto;">
+                    <!-- Left Column -->
+                    <div style="display: flex; align-items: center; gap: 10px; padding: 8px 0;">
+                        <div style="width: 16px; height: 16px; background-color: {{getFairnessColor "green"}}; border-radius: 3px; flex-shrink: 0; box-shadow: 0 1px 3px rgba(0,0,0,0.1);"></div>
+                        <span style="line-height: 1.4;"><strong style="color: #333;">90-100%:</strong> <span style="color: #666;">Excellent Deal</span></span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px; padding: 8px 0;">
+                        <div style="width: 16px; height: 16px; background-color: {{getFairnessColor "orange"}}; border-radius: 3px; flex-shrink: 0; box-shadow: 0 1px 3px rgba(0,0,0,0.1);"></div>
+                        <span style="line-height: 1.4;"><strong style="color: #333;">30-49%:</strong> <span style="color: #666;">Overpriced</span></span>
+                    </div>
+                    <!-- Right Column -->
+                    <div style="display: flex; align-items: center; gap: 10px; padding: 8px 0;">
+                        <div style="width: 16px; height: 16px; background-color: {{getFairnessColor "blue"}}; border-radius: 3px; flex-shrink: 0; box-shadow: 0 1px 3px rgba(0,0,0,0.1);"></div>
+                        <span style="line-height: 1.4;"><strong style="color: #333;">70-89%:</strong> <span style="color: #666;">Fair Price</span></span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px; padding: 8px 0;">
+                        <div style="width: 16px; height: 16px; background-color: {{getFairnessColor "red"}}; border-radius: 3px; flex-shrink: 0; box-shadow: 0 1px 3px rgba(0,0,0,0.1);"></div>
+                        <span style="line-height: 1.4;"><strong style="color: #333;">0-29%:</strong> <span style="color: #666;">Very Overpriced</span></span>
+                    </div>
+                    <!-- Bottom Row - Centered -->
+                    <div style="display: flex; align-items: center; gap: 10px; padding: 8px 0; grid-column: 1 / -1; justify-content: center;">
+                        <div style="width: 16px; height: 16px; background-color: {{getFairnessColor "yellow"}}; border-radius: 3px; flex-shrink: 0; box-shadow: 0 1px 3px rgba(0,0,0,0.1);"></div>
+                        <span style="line-height: 1.4;"><strong style="color: #333;">50-69%:</strong> <span style="color: #666;">Slightly Overpriced</span></span>
+                    </div>
+                </div>
+                <p style="font-size: 12px; color: #666; text-align: center; margin-top: 18px; padding: 0 20px; line-height: 1.5;">
+                    Each item is compared against current market pricing data to determine overall quote fairness.
+                </p>
+            </div>
+        </div>
+        
+        <!-- Price Alerts -->
+        {{#if (eq score_class "score-poor")}}
+        <div style="background-color: #f8d7da; border: 1px solid #f5c6cb; border-left: 4px solid #dc3545; padding: 15px; margin: 20px 0; border-radius: 4px;">
+            <div style="display: flex; align-items: start; gap: 10px;">
+                <span style="color: #dc3545; font-size: 20px;">⚠</span>
+                <div>
+                    <strong style="color: #721c24;">You may be overpaying.</strong>
+                    <span style="color: #721c24;"> Some items in this quote are above market rates.</span>
+                </div>
+            </div>
+        </div>
+        {{/if}}
+        
+        {{#if (eq score_class "score-fair")}}
+        <div style="background-color: #fff3cd; border: 1px solid #ffeeba; border-left: 4px solid #ffc107; padding: 15px; margin: 20px 0; border-radius: 4px;">
+            <div style="display: flex; align-items: start; gap: 10px;">
+                <span style="color: #856404; font-size: 20px;">⚠</span>
+                <div>
+                    <strong style="color: #856404;">Mixed pricing.</strong>
+                    <span style="color: #856404;"> Some items are fairly priced while others may be overpriced.</span>
+                </div>
+            </div>
+        </div>
+        {{/if}}
+
+        <!-- Line Items -->
+        {{#if line_items}}
+        <div class="section">
+            <div class="section-title">Line Item Analysis</div>
+            <p style="font-size: 14px; color: #666; margin-bottom: 15px;">Detailed breakdown comparing material and parts prices to market benchmarks</p>
+            <table class="line-items-table">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Quantity</th>
+                        <th>Unit Price</th>
+                        <th>Market Range</th>
+                        <th>Total</th>
+                        <th>Verdict</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each line_items}}
+                    <tr>
+                        <td><strong>{{defaultValue this.item_name "Unknown Item"}}</strong>
+                            {{#if this.description}}<br><small style="color: #666;">{{this.description}}</small>{{/if}}
+                        </td>
+                        <td>
+                            {{formatNumber this.quantity}}
+                            {{#if this.quantity_assumed_from_missing}}
+                            <br>
+                            <small style="color: #b91c1c;">Assumed 1 (quantity missing)</small>
+                            {{/if}}
+                        </td>
+                        <td style="font-family: monospace; {{#unless (getUnitPrice this)}}color: #6B7280;{{/unless}}">
+                            {{#if (getUnitPrice this)}}
+                            ${{formatCurrency (getUnitPrice this)}}
+                            {{else}}
+                            -
+                            {{/if}}
+                            {{#if this.unit_price_assumed_from_total}}
+                            <br>
+                            <small style="color: #b91c1c;">Unit price missing in quote – system calculated from total (assumed quantity = 1)</small>
+                            {{/if}}
+                        </td>
+                        <td style="font-family: monospace; font-size: 12px; color: #666;">
+                            {{#if this.benchmark_price_range}}
+                            {{#if this.benchmark_price_range.min}}
+                            ${{formatCurrency this.benchmark_price_range.min}} - ${{formatCurrency this.benchmark_price_range.max}}
+                            {{else}}
+                            -
+                            {{/if}}
+                            {{else}}
+                            -
+                            {{/if}}
+                        </td>
+                        <td style="font-family: monospace; text-align: right;">${{formatCurrency (calculateLineItemTotal this)}}</td>
+                        <td>
+                            <div class="verdict-cell">
+                                {{#with (getPriceVerdict this false)}}
+                                {{#if (eq this.text "-")}}
+                                <span class="verdict-badge" style="background-color: rgba(107, 114, 128, 0.1); color: #6B7280;">-</span>
+                                {{else}}
+                                <span class="verdict-badge" style="background-color: {{getFairnessBgColor this.color}}; color: {{getFairnessTextColor this.color}};">{{this.text}}</span>
+                                {{/if}}
+                                {{/with}}
+                            </div>
+                        </td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+        {{/if}}
+
+        <!-- Labor Items -->
+        {{#if labor_items}}
+        <div class="section">
+            <div class="section-title">Labor Item Analysis</div>
+            <p style="font-size: 14px; color: #666; margin-bottom: 15px;">Detailed breakdown comparing labor rates to market benchmarks</p>
+            <table class="labor-items-table">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Hours</th>
+                        <th>Hourly Rate</th>
+                        <th>Market Range</th>
+                        <th>Total</th>
+                        <th>Verdict</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each labor_items}}
+                    <tr>
+                        <td><strong>{{defaultValue this.item_name "Unknown Item"}}</strong>
+                            {{#if this.description}}<br><small style="color: #666;">{{this.description}}</small>{{/if}}
+                        </td>
+                        <td>
+                            {{formatNumber this.labor_hours}}
+                            {{#if this.labor_hours_assumed_from_missing}}
+                            <br>
+                            <small style="color: #b91c1c;">Assumed 1 hr (hours missing)</small>
+                            {{/if}}
+                        </td>
+                        <td style="font-family: monospace; text-align: right; {{#unless (getHourlyRate this)}}color: #6B7280;{{/unless}}">
+                            {{#if (getHourlyRate this)}}
+                            ${{formatCurrency (getHourlyRate this)}}
+                            {{else}}
+                            -
+                            {{/if}}
+                            {{#if this.hourly_rate_assumed_from_total}}
+                            <br>
+                            <small style="color: #b91c1c;">Labor hours missing in quote – hourly rate system calculated from total (assumed 1 hr)</small>
+                            {{/if}}
+                        </td>
+                        <td style="font-family: monospace; font-size: 12px; color: #666; text-align: right;">
+                            {{#if this.benchmark_price_per_hour}}
+                            {{#if this.benchmark_price_per_hour.min}}
+                            ${{formatCurrency this.benchmark_price_per_hour.min}}/hr - ${{formatCurrency this.benchmark_price_per_hour.max}}/hr
+                            {{else}}
+                            -
+                            {{/if}}
+                            {{else}}
+                            -
+                            {{/if}}
+                        </td>
+                        <td style="font-family: monospace; text-align: right;">${{formatCurrency (calculateLaborItemTotal this)}}</td>
+                        <td>
+                            <div class="verdict-cell">
+                                {{#with (getPriceVerdict this true)}}
+                                {{#if (eq this.text "-")}}
+                                <span class="verdict-badge" style="background-color: rgba(107, 114, 128, 0.1); color: #6B7280;">-</span>
+                                {{else}}
+                                <span class="verdict-badge" style="background-color: {{getFairnessBgColor this.color}}; color: {{getFairnessTextColor this.color}};">{{this.text}}</span>
+                                {{/if}}
+                                {{/with}}
+                            </div>
+                        </td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+        {{/if}}
+
+        <!-- Fees and Taxes Items -->
+        {{#if fees_and_taxes_items}}
+        <div class="section">
+            <div class="section-title">Fees & Taxes Analysis</div>
+            <p style="font-size: 14px; color: #666; margin-bottom: 15px;">Detailed breakdown of fees and taxes</p>
+            <table class="fees-taxes-table">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Fee Type</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each fees_and_taxes_items}}
+                    <tr>
+                        <td><strong>{{defaultValue this.item_name "Unknown Item"}}</strong>
+                            {{#if this.description}}<br><small style="color: #666;">{{this.description}}</small>{{/if}}
+                        </td>
+                        <td>{{defaultValue this.fee_type "-"}}</td>
+                        <td style="font-family: monospace;">${{formatCurrency this.amount}}</td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+        {{/if}}
+
+        <!-- Quote Summary -->
+        {{#if quote_totals}}
+        <div class="section">
+            <div class="section-title">Quote Summary</div>
+            <p style="font-size: 14px; color: #666; margin-bottom: 15px;">Overall quote breakdown and totals</p>
+            <div class="quote-summary-grid">
+                <div class="summary-item">
+                    <div class="summary-label">Subtotal</div>
+                    <div class="summary-value">${{#if quote_totals.subtotal}}{{formatCurrency quote_totals.subtotal}}{{else}}0.00{{/if}}</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-label">Material & Parts</div>
+                    <div class="summary-value">${{formatCurrencyZero quote_totals.material}}</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-label">Labor</div>
+                    <div class="summary-value">${{formatCurrencyZero quote_totals.labor}}</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-label">Taxes & Fees</div>
+                    <div class="summary-value">${{formatCurrencyZero quote_totals.taxes_fees}}</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-label">Discount</div>
+                    <div class="summary-value">${{#if quote_totals.discount}}{{formatDiscount quote_totals.discount}}{{else}}0.00{{/if}}</div>
+                </div>
+                <div class="summary-item summary-item-highlight">
+                    <div class="summary-label">Grand Total</div>
+                    <div class="summary-value">${{#if quote_totals.grand_total}}{{formatCurrency quote_totals.grand_total}}{{else}}0.00{{/if}}</div>
+                </div>
+            </div>
+        </div>
+        {{/if}}
+
+        <!-- Notes (standalone section - from quote) -->
+        {{#if (and notes_and_conditions notes_and_conditions.notes (gt notes_and_conditions.notes.length 0))}}
+        <div class="section notes-section">
+            <div class="notes-section-inner">
+                <h3 class="notes-section-title">Exclusions, Notes & Conditions</h3>
+                <p class="notes-section-intro">Details outlining items or services not included in the quote, along with any notes, assumptions, or special conditions that apply to the pricing, scope of work, or delivery.</p>
+                <ul class="notes-bullet-list">
+                    {{#each notes_and_conditions.notes}}
+                    <li>{{this}}</li>
+                    {{/each}}
+                </ul>
+            </div>
+        </div>
+        {{/if}}
+
+        <!-- Transparency Issues -->
+        {{#if transparency_analysis}}
+        <div class="section" style="border: 2px solid #ffc107; border-radius: 8px; padding: 0; overflow: hidden;">
+            <!-- Card Header -->
+            <div style="background-color: #fffbf0; padding: 15px 20px; border-bottom: 1px solid #ffc107;">
+                <div style="display: flex; align-items: flex-start; gap: 12px;">
+                    <svg style="width: 20px; height: 20px; flex-shrink: 0; color: #ffc107; margin-top: 2px;" fill="none" viewBox="0 0 24 24" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                    <div style="flex: 1;">
+                        <h3 style="font-size: 16px; font-weight: 600; color: #111827; margin: 0 0 4px 0;">Transparency Issues</h3>
+                        <p style="font-size: 12px; color: #666; margin: 0;">
+                            Areas where the quote lacks clarity or important details
+                            <strong style="color: #333;">(Transparency Score: {{transparency_analysis.transparency_score}}%)</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card Content -->
+            <div style="padding: 20px;">
+                {{#if transparency_issues}}
+                <!-- Transparency Checklist -->
+                <div style="margin-bottom: 24px;">
+                    <h4 style="font-size: 12px; font-weight: 600; color: #111827; margin-bottom: 16px;">Transparency Checklist</h4>
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <!-- Unit Price (show cross + strikethrough when unit_price_assumed_from_total on any line item) -->
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            {{#if (hasAnyUnitPriceAssumedFromTotal line_items)}}
+                            <svg style="width: 20px; height: 20px; flex-shrink: 0; color: #dc2626;" fill="none" viewBox="0 0 24 24" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span style="font-size: 12px; color: #111827; text-decoration: line-through;">Unit Price</span>
+                            {{else}}
+                            {{#if (hasAllUnitPrices line_items quote_totals.material)}}
+                            <svg style="width: 20px; height: 20px; flex-shrink: 0; color: #16a34a;" fill="none" viewBox="0 0 24 24" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            {{else}}
+                            <svg style="width: 20px; height: 20px; flex-shrink: 0; color: #dc2626;" fill="none" viewBox="0 0 24 24" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            {{/if}}
+                            <span style="font-size: 12px; color: #111827;">Unit Price</span>
+                            {{/if}}
+                        </div>
+                        
+                        <!-- Item Details (Description, Brand, and Model) -->
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            {{#if (hasVagueDescriptions transparency_issues)}}
+                            <svg style="width: 20px; height: 20px; flex-shrink: 0; color: #dc2626;" fill="none" viewBox="0 0 24 24" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            {{else}}
+                            <svg style="width: 20px; height: 20px; flex-shrink: 0; color: #16a34a;" fill="none" viewBox="0 0 24 24" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            {{/if}}
+                            <span style="font-size: 12px; color: #111827;">Item Details (Description, Brand, and Model)</span>
+                        </div>
+                        
+                        <!-- Labor Details -->
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            {{#if (hasLaborItems labor_items quote_totals.labor)}}
+                            <svg style="width: 20px; height: 20px; flex-shrink: 0; color: #16a34a;" fill="none" viewBox="0 0 24 24" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            {{else}}
+                            <svg style="width: 20px; height: 20px; flex-shrink: 0; color: #dc2626;" fill="none" viewBox="0 0 24 24" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            {{/if}}
+                            <span style="font-size: 12px; color: #111827;">Labor Details</span>
+                        </div>
+                        
+                        <!-- Warranty -->
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            {{#if (hasWarranty terms_and_conditions transparency_issues line_items)}}
+                            <svg style="width: 20px; height: 20px; flex-shrink: 0; color: #16a34a;" fill="none" viewBox="0 0 24 24" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            {{else}}
+                            <svg style="width: 20px; height: 20px; flex-shrink: 0; color: #dc2626;" fill="none" viewBox="0 0 24 24" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            {{/if}}
+                            <span style="font-size: 12px; color: #111827;">Warranty</span>
+                        </div>
+                    </div>
+                </div>
+                {{/if}}
+                
+                <!-- Red Flags Section -->
+                {{#if (and transparency_analysis.red_flags (gt transparency_analysis.red_flags.length 0))}}
+                <div style="margin-bottom: 24px;">
+                    <h4 style="font-size: 12px; font-weight: 600; color: #111827; margin-bottom: 12px;">Red Flags</h4>
+                    <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px;">
+                        {{#each transparency_analysis.red_flags}}
+                        <li style="display: flex; align-items: flex-start; gap: 12px;">
+                            <svg style="width: 14px; height: 14px; flex-shrink: 0; color: #ffc107; margin-top: 2px;" fill="none" viewBox="0 0 24 24" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                            </svg>
+                            <span style="font-size: 12px; color: #666; line-height: 1.6; flex: 1;">{{this}}</span>
+                        </li>
+                        {{/each}}
+                    </ul>
+                </div>
+                {{/if}}
+
+                <!-- Additional Transparency Details -->
+                {{#if transparency_issues}}
+                <div style="display: flex; flex-direction: column; gap: 20px;">
+                    {{#if (and transparency_issues.missing_model_numbers (gt transparency_issues.missing_model_numbers.length 0))}}
+                    <div>
+                        <h4 style="font-size: 12px; font-weight: 600; color: #111827; margin-bottom: 8px;">Missing Model Numbers</h4>
+                        <ul style="list-style: disc; padding-left: 24px; margin: 0; display: flex; flex-direction: column; gap: 6px;">
+                            {{#each transparency_issues.missing_model_numbers}}
+                            <li style="font-size: 12px; color: #666; line-height: 1.6;">{{this}}</li>
+                            {{/each}}
+                        </ul>
+                    </div>
+                    {{/if}}
+
+                    {{#if (and transparency_issues.vague_descriptions (gt transparency_issues.vague_descriptions.length 0))}}
+                    <div>
+                        <h4 style="font-size: 12px; font-weight: 600; color: #111827; margin-bottom: 8px;">Vague Descriptions</h4>
+                        <ul style="list-style: disc; padding-left: 24px; margin: 0; display: flex; flex-direction: column; gap: 6px;">
+                            {{#each transparency_issues.vague_descriptions}}
+                            <li style="font-size: 12px; color: #666; line-height: 1.6;">{{this}}</li>
+                            {{/each}}
+                        </ul>
+                    </div>
+                    {{/if}}
+
+                    {{#if (and transparency_issues.missing_breakdowns (gt transparency_issues.missing_breakdowns.length 0))}}
+                    <div>
+                        <h4 style="font-size: 12px; font-weight: 600; color: #111827; margin-bottom: 8px;">Missing Breakdowns</h4>
+                        <ul style="list-style: disc; padding-left: 24px; margin: 0; display: flex; flex-direction: column; gap: 6px;">
+                            {{#each transparency_issues.missing_breakdowns}}
+                            <li style="font-size: 12px; color: #666; line-height: 1.6;">{{this}}</li>
+                            {{/each}}
+                        </ul>
+                    </div>
+                    {{/if}}
+
+                    {{#if (and transparency_issues.unclear_pricing (gt transparency_issues.unclear_pricing.length 0))}}
+                    <div>
+                        <h4 style="font-size: 12px; font-weight: 600; color: #111827; margin-bottom: 8px;">Unclear Pricing</h4>
+                        <ul style="list-style: disc; padding-left: 24px; margin: 0; display: flex; flex-direction: column; gap: 6px;">
+                            {{#each transparency_issues.unclear_pricing}}
+                            <li style="font-size: 12px; color: #666; line-height: 1.6;">{{this}}</li>
+                            {{/each}}
+                        </ul>
+                    </div>
+                    {{/if}}
+
+                    {{#if (and transparency_issues.tax_issue (gt transparency_issues.tax_issue.length 0))}}
+                    <div>
+                        <h4 style="font-size: 12px; font-weight: 600; color: #111827; margin-bottom: 8px;">Tax Issues</h4>
+                        <ul style="list-style: disc; padding-left: 24px; margin: 0; display: flex; flex-direction: column; gap: 6px;">
+                            {{#each transparency_issues.tax_issue}}
+                            <li style="font-size: 12px; color: #666; line-height: 1.6;">{{this}}</li>
+                            {{/each}}
+                        </ul>
+                    </div>
+                    {{/if}}
+
+                    {{#if (and transparency_issues.missing_warranty_info (gt transparency_issues.missing_warranty_info.length 0))}}
+                    <div>
+                        <h4 style="font-size: 12px; font-weight: 600; color: #111827; margin-bottom: 8px;">Missing Warranty Information</h4>
+                        <ul style="list-style: disc; padding-left: 24px; margin: 0; display: flex; flex-direction: column; gap: 6px;">
+                            {{#each transparency_issues.missing_warranty_info}}
+                            <li style="font-size: 12px; color: #666; line-height: 1.6;">{{this}}</li>
+                            {{/each}}
+                        </ul>
+                    </div>
+                    {{/if}}
+
+                    {{#if (and transparency_issues.warranty_duration_insufficient (gt transparency_issues.warranty_duration_insufficient.length 0))}}
+                    <div>
+                        <h4 style="font-size: 12px; font-weight: 600; color: #111827; margin-bottom: 8px;">Warranty Duration Insufficient</h4>
+                        <ul style="list-style: disc; padding-left: 24px; margin: 0; display: flex; flex-direction: column; gap: 6px;">
+                            {{#each transparency_issues.warranty_duration_insufficient}}
+                            <li style="font-size: 12px; color: #666; line-height: 1.6;">{{this}}</li>
+                            {{/each}}
+                        </ul>
+                    </div>
+                    {{/if}}
+                </div>
+                {{/if}}
+
+            </div>
+        </div>
+        {{/if}}
+
+        <!-- Analysis Statistics -->
+        {{#if report_summary}}
+        <div class="section">
+            <div class="section-title">Analysis Statistics</div>
+            <p style="font-size: 14px; color: #666; margin-bottom: 15px;">Detailed breakdown of quote analysis results</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin: 20px 0;">
+                <div class="stat-box">
+                    <div class="stat-label">Items Analyzed</div>
+                    <div class="stat-value">{{formatNumber report_summary.total_items_analyzed}}</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Above Market</div>
+                    <div class="stat-value">{{formatNumber report_summary.higher_price_items_count}}</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Below Market</div>
+                    <div class="stat-value">{{formatNumber report_summary.lower_price_items_count}}</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Market Price</div>
+                    <div class="stat-value">{{formatNumber report_summary.market_price_items_count}}</div>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 15px;">
+                {{#if no_market_comparison}}
+                <div class="stat-box stat-box-highlight">
+                    <div class="stat-label">Estimated Market Value</div>
+                    <div class="stat-value">N/A</div>
+                </div>
+                <div class="stat-box stat-box-highlight">
+                    <div class="stat-label">Estimated Savings / Overpayment</div>
+                    <div class="stat-value">N/A</div>
+                </div>
+                {{else}}
+                <div class="stat-box stat-box-highlight">
+                    <div class="stat-label">Estimated Market Value</div>
+                    <div class="stat-value">${{formatCurrency report_summary.estimated_market_value}}</div>
+                </div>
+                <div class="stat-box" style="{{#if (lt report_summary.savings_potential 0)}}background-color: #d4edda; border: 2px solid {{getSavingsColor report_summary.savings_potential}};{{else if (eq report_summary.savings_potential 0)}}background-color: #d4edda; border: 2px solid {{getSavingsColor report_summary.savings_potential}};{{else}}background-color: rgba(216, 47, 68, 0.05); border: 2px solid {{getSavingsColor report_summary.savings_potential}};{{/if}}">
+                    <div class="stat-label" style="display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: nowrap;">
+                        <span>{{getSavingsLabel report_summary.savings_potential}}</span>
+                    </div>
+                    <div class="stat-value" style="color: {{getSavingsColor report_summary.savings_potential}};">${{#if (eq report_summary.savings_potential 0)}}0.00{{else}}{{formatSavingsLosses report_summary.savings_potential}}{{/if}}</div>
+                </div>
+                {{/if}}
+            </div>
+            {{#if no_market_comparison}}
+            <p style="font-size: 12px; color: #666; margin-top: 10px; text-align: center;">N/A: no item on this quote could be compared with market prices, so the market value and savings or overpayment could not be calculated.</p>
+            {{/if}}
+        </div>
+        {{/if}}
+
+        <!-- Analysis Summary -->
+        {{#if report_summary}}
+        <div class="section">
+            <div class="section-title">Analysis Summary</div>
+            <p style="font-size: 14px; color: #666; margin-bottom: 15px;">Key findings and recommendations</p>
+            
+            <div style="margin-bottom: 20px;">
+                <h4 style="font-size: 16px; font-weight: 600; margin-bottom: 10px; color: #333;">Overall Assessment</h4>
+                <p style="font-size: 14px; line-height: 1.6; color: #666;">{{defaultValue report_summary.overall_verdict "No assessment available"}}</p>
+            </div>
+
+            {{#if (and report_summary.key_findings (gt report_summary.key_findings.length 0))}}
+            <div style="margin-bottom: 20px;">
+                <h4 style="font-size: 16px; font-weight: 600; margin-bottom: 10px; color: #333;">Key Findings</h4>
+                <ul style="margin-left: 20px; color: #666;">
+                    {{#each report_summary.key_findings}}
+                    <li style="margin-bottom: 8px; font-size: 14px; line-height: 1.6;">{{this}}</li>
+                    {{/each}}
+                </ul>
+            </div>
+            {{/if}}
+
+            {{#if (and report_summary.recommendations (gt report_summary.recommendations.length 0))}}
+            <div style="background-color: #d4edda; border-left: 4px solid #28a745; padding: 20px; border-radius: 4px;">
+                <h4 style="font-size: 16px; font-weight: 600; margin-bottom: 15px; color: #155724;">Recommendations</h4>
+                <ul style="margin-left: 20px; color: #155724;">
+                    {{#each report_summary.recommendations}}
+                    <li style="margin-bottom: 10px; font-size: 14px; line-height: 1.8; font-weight: 500;">{{this}}</li>
+                    {{/each}}
+                </ul>
+            </div>
+            {{/if}}
+        </div>
+        {{/if}}
+
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>This report was generated by <span class="brand-text">QuoteCheckIt.com</span></p>
+            <p>Advanced AI-powered quote analysis to help you make informed decisions</p>
+            <p style="margin-top: 10px;">© {{current_year}} QuoteCheckIt.com. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>
+

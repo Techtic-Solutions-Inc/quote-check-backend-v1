@@ -1,0 +1,16 @@
+{
+    "apps": [
+      {
+        "name": "quote-check-backend-4545",
+        "cwd": "/var/www/html/quote-check-backend",
+        "script": "yarn",
+        "args": "run start:prod",
+        "exec_interpreter": "none",
+        "env": {
+          "NODE_ENV": "development",
+          "PORT": 4545
+        }
+      }
+    ]
+  }
+  

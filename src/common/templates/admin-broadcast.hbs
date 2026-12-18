@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="format-detection" content="telephone=no,date=no,address=no,email=no,url=no">
+    <title>{{subject}}</title>
+    <!--[if mso]>
+    <noscript>
+        <xml>
+            <o:OfficeDocumentSettings>
+                <o:AllowPNG/>
+                <o:PixelsPerInch>96</o:PixelsPerInch>
+            </o:OfficeDocumentSettings>
+        </xml>
+    </noscript>
+    <![endif]-->
+    <!--[if gte mso 9]>
+    <style type="text/css">
+        table { border-collapse: collapse; }
+        .outlook-group-fix { width: 100%; }
+    </style>
+    <![endif]-->
+    <style type="text/css">
+        /* Reset styles for email clients */
+        body, table, td, p, a, li, blockquote {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+        table, td {
+            mso-table-lspace: 0pt;
+            mso-table-rspace: 0pt;
+        }
+        img {
+            -ms-interpolation-mode: bicubic;
+            border: 0;
+            height: auto;
+            line-height: 100%;
+            outline: none;
+            text-decoration: none;
+            max-width: 100%;
+        }
+
+        .footer-logo-img {
+            width: 100px !important;
+            height: auto !important;
+            max-width: 100px !important;
+            max-height: 40px !important;
+        }
+
+        /* Content written in the admin composer */
+        .email-body p { margin: 0 0 14px 0; }
+        .email-body ul, .email-body ol { margin: 0 0 14px 0; padding-left: 24px; }
+        .email-body a { color: #D82F44; }
+        .email-body img { height: auto; max-width: 100%; }
+        .email-body table { max-width: 100%; }
+    </style>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f8f9fa;">
+    <!--[if mso | IE]>
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #f8f9fa;">
+        <tr>
+            <td>
+    <![endif]-->
+
+    <div class="email-container">
+<!-- Logo (same as the platform's other emails) -->
+<!--[if mso]>
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin: 30px 0 40px 0;">
+    <tr>
+        <td align="center" style="padding: 20px 0 30px 0; text-align: center;">
+            <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin: 0 auto;">
+                <tr>
+                    <td align="center" style="padding: 0;">
+                        <img src="{{logoUrl}}" alt="QuoteCheckIt.com" width="180"
+                             style="width:180px; height:auto; max-width:180px; display:block; border:0; outline:none; text-decoration:none; mso-line-height-rule:exactly; font-family:Arial, Helvetica, sans-serif; font-size:18px; font-weight:bold; color:#D82F44;">
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+<![endif]-->
+<!--[if !mso]><!-->
+<div style="text-align: center; margin: 30px 0 20px 0; padding-top: 20px;">
+    <img src="{{logoUrl}}" alt="QuoteCheckIt.com" border="0"
+         style="display:block; width:160px; height:auto; max-width:160px; margin:0 auto; outline:none; text-decoration:none; font-family:Arial, Helvetica, sans-serif; font-size:18px; font-weight:bold; line-height:24px; color:#D82F44; text-align:center;">
+</div>
+<!--<![endif]-->
+
+        <!--[if mso]>
+        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+            <tr>
+                <td align="center">
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="600" style="max-width: 600px;">
+                        <tr>
+                            <td>
+        <![endif]-->
+        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 600px; margin: 0 auto;">
+            <tr>
+                <td>
+                    <div class="email-wrapper">
+                        <!-- Header: the email's subject, in the brand header bar -->
+                        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                            <tr>
+                                <td class="header" style="background-color: #D82F44; color: #ffffff; padding: 30px 20px; text-align: center;">
+                                    <h1 style="margin: 0; font-size: 28px; font-weight: 300; color: #ffffff;">{{subject}}</h1>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Content (sanitized HTML from the admin composer) -->
+                        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                            <tr>
+                                <td class="content email-body" style="padding: 40px 30px; background-color: #ffffff; font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.6; color: #333333;">
+                                    {{{bodyHtml}}}
+                                </td>
+                            </tr>
+                        </table>
+
+<!-- Footer (same as the platform's other emails) -->
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+    <tr>
+        <td class="footer" style="background-color: #000000; padding: 20px; text-align: center; color: #ffffff; font-size: 14px;">
+            <div style="margin-bottom: 15px;">
+                <!--[if mso]>
+                <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                    <tr>
+                        <td align="center" style="padding: 0;">
+                            <img src="{{logoUrl}}" alt="QuoteCheckIt.com" width="100"
+                                 style="width:100px; height:auto; max-width:100px; display:block; border:0; outline:none; text-decoration:none; mso-line-height-rule:exactly; font-family:Arial, Helvetica, sans-serif; font-size:11px; color:#ffffff;">
+                        </td>
+                    </tr>
+                </table>
+                <![endif]-->
+                <!--[if !mso]><!-->
+                <img src="{{logoUrl}}" alt="QuoteCheckIt.com" class="footer-logo-img"
+                     style="width:100px; height:auto; max-width:100px; display:block; margin:0 auto; border:0; outline:none; text-decoration:none; font-family:Arial, Helvetica, sans-serif; font-size:11px; line-height:14px; color:#ffffff; text-align:center;">
+                <!--<![endif]-->
+            </div>
+            <p class="footer-text" style="color: #cccccc; margin: 5px 0;">This is an automated email. Please do not reply to this message.</p>
+            <p class="footer-text" style="color: #cccccc; margin: 5px 0;">&copy; {{currentYear}} QuoteCheckIt.com. All rights reserved.</p>
+        </td>
+    </tr>
+</table>
+                    </div>
+                </td>
+            </tr>
+        </table>
+        <!--[if mso]>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+        <![endif]-->
+    </div>
+
+    <!--[if mso | IE]>
+            </td>
+        </tr>
+    </table>
+    <![endif]-->
+</body>
+</html>

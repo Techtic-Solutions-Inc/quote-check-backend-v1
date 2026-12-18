@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="x-apple-disable-message-reformatting">
+    <title>Your Quote Analysis Report - QuoteCheckIt.com</title>
+    <!--[if mso]>
+    <noscript>
+        <xml>
+            <o:OfficeDocumentSettings>
+                <o:AllowPNG/>
+                <o:PixelsPerInch>96</o:PixelsPerInch>
+            </o:OfficeDocumentSettings>
+        </xml>
+    </noscript>
+    <![endif]-->
+    <style type="text/css">
+        /* Reset styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333333;
+            background-color: #f8f9fa;
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+        
+        table {
+            border-collapse: collapse;
+            mso-table-lspace: 0pt;
+            mso-table-rspace: 0pt;
+        }
+        
+        img {
+            border: 0;
+            height: auto;
+            line-height: 100%;
+            outline: none;
+            text-decoration: none;
+            -ms-interpolation-mode: bicubic;
+        }
+
+        .logo-container {
+            text-align: center;
+            margin: 30px 0 30px 0;
+            padding-top: 25px;
+        }
+        
+        .logo-img {
+            width: 220px !important;
+            height: auto !important;
+            max-width: 220px !important;
+            display: block;
+            border: 0;
+            outline: none;
+            text-decoration: none;
+            margin: 0 auto;
+        }
+        
+        .footer-logo-img {
+            width: 80px !important;
+            height: auto !important;
+            max-width: 80px !important;
+            display: block;
+            border: 0;
+            outline: none;
+            text-decoration: none;
+            margin: 0 auto 15px auto;
+        }
+        
+        .email-container {
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header {
+            background: #D82F44;
+            background: linear-gradient(135deg, #D82F44 0%, #B71C2C 100%);
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header-title {
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: 600;
+            margin: 0;
+            mso-line-height-rule: exactly;
+        }
+        
+        .content {
+            padding: 40px 30px;
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+        
+        .report-info {
+            background-color: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #D82F44;
+        }
+        
+        .info-row {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .info-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: #495057;
+            display: inline-block;
+            width: 140px;
+            font-size: 14px;
+        }
+        
+        .info-value {
+            color: #333333;
+            font-size: 14px;
+        }
+        
+        .action-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #D82F44 0%, #B71C2C 100%);
+            color: #ffffff;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 16px;
+            margin: 20px 0;
+            transition: transform 0.2s;
+        }
+        
+        .action-button:hover {
+            transform: translateY(-2px);
+        }
+        
+        .score-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 16px;
+            margin: 10px 0;
+        }
+        
+        .score-excellent {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .score-fair-price {
+            background-color: #dbeafe;
+            color: #1d4ed8;
+        }
+        
+        .score-slightly-overpriced {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .score-overpriced {
+            background-color: #ffe8cc;
+            color: #b45309;
+        }
+        
+        .score-very-overpriced {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .footer {
+            background-color: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .footer p {
+            color: #666666;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+        
+        .brand-text {
+            color: #D82F44;
+            font-weight: 600;
+        }
+        
+        .note-box {
+            background-color: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        /* Responsive */
+        @media only screen and (max-width: 600px) {
+            .email-container {
+                width: 100% !important;
+                margin: 0 !important;
+            }
+            
+            .header h1 {
+                font-size: 20px !important;
+            }
+            
+            .content {
+                padding: 20px !important;
+            }
+            
+            .info-label {
+                display: block !important;
+                width: 100% !important;
+                margin-bottom: 5px !important;
+            }
+        }
+    </style>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f8f9fa;">
+    <!--[if mso | IE]>
+    <!--[if mso]>
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin: 30px 0 20px 0;">
+        <tr>
+            <td align="center" style="padding: 20px 0 20px 0; text-align: center;">
+                <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin: 0 auto;">
+                    <tr>
+                        <td align="center" style="padding: 0;">
+                            <img src="{{logoUrl}}" alt="QuoteCheckIt.com" width="200"
+                                 style="width:200px; height:auto; max-width:200px; display:block; border:0; outline:none; text-decoration:none; mso-line-height-rule:exactly;">
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+    <![endif]-->
+    <!--[if !mso]><!-->
+    <div class="logo-container" style="text-align:center; margin:30px 0 20px 0; padding-top:25px;">
+        <img src="{{logoUrl}}" alt="QuoteCheckIt.com" class="logo-img" border="0"
+             style="display:block; width:200px; height:auto; max-width:200px; margin:0 auto; outline:none; text-decoration:none;">
+    </div>
+    <!--<![endif]-->
+
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #f8f9fa;">
+        <tr>
+            <td>
+    <![endif]-->
+    
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #f8f9fa;">
+        <tr>
+            <td align="center" style="padding: 20px 0;">
+                
+                <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" class="email-container" style="width:100%; max-width:700px; background-color:#ffffff; border-radius:8px; overflow:hidden; box-shadow:0 4px 6px rgba(0, 0, 0, 0.1);">
+                    <tr>
+                        <td align="center" class="header" style="background:#D82F44; background:linear-gradient(135deg, #D82F44 0%, #B71C2C 100%); padding:30px; text-align:center;">
+                            <h1 class="header-title" style="color:#ffffff; font-size:24px; font-weight:600; margin:0; mso-line-height-rule:exactly;">📊 Your Quote Analysis Report is Ready!</h1>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="content" style="padding:40px 30px;">
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                                <tr>
+                                    <td style="font-size:16px; color:#333333; margin-bottom:20px; padding-bottom:20px; line-height:1.8;">
+                                        Hello <strong>{{user_name}}</strong>,
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="font-size:15px; color:#333333; line-height:1.8; padding-bottom:25px;">
+                                        We've completed the analysis of your quote from <strong>{{vendor_name}}</strong> and generated a comprehensive PDF report with all the details.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="report-info" style="background-color:#f8f9fa; padding:25px; border-radius:8px; margin:20px 0; border-left:4px solid #D82F44;">
+                                            <tr>
+                                                <td class="info-label" style="padding:8px 10px; font-weight:600; color:#495057; width:40%; text-align:left;">Vendor:</td>
+                                                <td class="info-value" style="padding:8px 10px; color:#333333; text-align:left;">{{vendor_name}}</td>
+                                            </tr>
+                                            <tr style="background-color:#ffffff;">
+                                                <td class="info-label" style="padding:8px 10px; font-weight:600; color:#495057; text-align:left;">Service Category:</td>
+                                                <td class="info-value" style="padding:8px 10px; color:#333333; text-align:left;">{{service_category}}</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="info-label" style="padding:8px 10px; font-weight:600; color:#495057; text-align:left;">Quote Total:</td>
+                                                <td class="info-value" style="padding:8px 10px; color:#333333; text-align:left;">${{quote_total}}</td>
+                                            </tr>
+                                            <tr style="background-color:#ffffff;">
+                                                <td class="info-label" style="padding:8px 10px; font-weight:600; color:#495057; text-align:left;">Fairness Score:</td>
+                                                <td class="info-value" style="padding:8px 10px; text-align:left;">
+                                                    <span class="score-badge {{score_class}}" style="display:inline-block; padding:8px 16px; border-radius:20px; font-weight:600; font-size:16px; margin:10px 0;">{{fairness_score}}% - {{overall_verdict}}</span>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="info-label" style="padding:8px 10px; font-weight:600; color:#495057; text-align:left;">Generated On:</td>
+                                                <td class="info-value" style="padding:8px 10px; color:#333333; text-align:left;">{{generated_date}}</td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="center" style="padding:30px 0;">
+                                        <!--[if mso]>
+                                        <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="{{report_url}}" style="height:48px;v-text-anchor:middle;width:280px;" arcsize="10%" strokecolor="#B71C2C" strokeweight="1px" fillcolor="#D82F44">
+                                            <v:fill type="gradient" color="#D82F44" color2="#B71C2C" angle="135"/>
+                                            <w:anchorlock/>
+                                            <center style="color:#ffffff;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;font-size:16px;font-weight:600;">
+                                                📥 Download Your Report
+                                            </center>
+                                        </v:roundrect>
+                                        <![endif]-->
+                                        <!--[if !mso]><!-- -->
+                                        <table role="presentation" border="0" cellpadding="0" cellspacing="0">
+                                            <tr>
+                                                <td align="center" style="border-radius:6px; background:#D82F44; background:linear-gradient(135deg, #D82F44 0%, #B71C2C 100%); mso-padding-alt:0;">
+                                                    <a href="{{report_url}}" class="action-button" target="_blank" style="display:inline-block; background-color:#D82F44; color:#ffffff; text-decoration:none; padding:15px 40px; font-weight:600; font-size:16px;">
+                                                        📥 Download Your Report
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                        <!--<![endif]-->
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="note-box" style="background-color:#e7f3ff; border-left:4px solid #2196F3; padding:15px; margin:20px 0; border-radius:4px;">
+                                            <tr>
+                                                <td style="font-size:14px; color:#333333; line-height:1.6;">
+                                                    <strong>💡 Note:</strong> The report link will open in a new tab. You can download the PDF or view it directly in your browser.
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="font-size:15px; color:#333333; line-height:1.8; padding-top:10px; text-align:left;">
+                                        Your report includes:
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:10px 0 25px 0;">
+                                            <tr>
+                                                <td valign="top" style="width:20px; text-align:left; font-size:20px; line-height:1.4; color:#D82F44;">•</td>
+                                                <td style="font-size:14px; color:#333333; line-height:1.8; text-align:left;">Detailed vendor information</td>
+                                            </tr>
+                                            <tr>
+                                                <td valign="top" style="width:20px; text-align:left; font-size:20px; line-height:1.4; color:#D82F44;">•</td>
+                                                <td style="font-size:14px; color:#333333; line-height:1.8; text-align:left;">Line-by-line item analysis</td>
+                                            </tr>
+                                            <tr>
+                                                <td valign="top" style="width:20px; text-align:left; font-size:20px; line-height:1.4; color:#D82F44;">•</td>
+                                                <td style="font-size:14px; color:#333333; line-height:1.8; text-align:left;">Fairness score breakdown</td>
+                                            </tr>
+                                            <tr>
+                                                <td valign="top" style="width:20px; text-align:left; font-size:20px; line-height:1.4; color:#D82F44;">•</td>
+                                                <td style="font-size:14px; color:#333333; line-height:1.8; text-align:left;">Transparency issues identified</td>
+                                            </tr>
+                                            <tr>
+                                                <td valign="top" style="width:20px; text-align:left; font-size:20px; line-height:1.4; color:#D82F44;">•</td>
+                                                <td style="font-size:14px; color:#333333; line-height:1.8; text-align:left;">Professional recommendations</td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="font-size:14px; color:#666666; margin-top:30px; padding-top:20px; border-top:1px solid #e9ecef; line-height:1.8;">
+                                        If you have any questions or need assistance, please don't hesitate to contact our support team.
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="footer" style="background-color:#f8f9fa; padding:30px; text-align:center; border-top:1px solid #e9ecef;">
+                            <img src="{{logoUrl}}" alt="QuoteCheckIt.com" class="footer-logo-img" border="0" width="80"
+                                 style="display:block; width:80px; height:auto; max-width:80px; margin:0 auto 15px auto; outline:none; text-decoration:none; mso-line-height-rule:exactly;">
+                            <p style="color:#333333; font-size:16px; margin:0;"><strong class="brand-text" style="color:#D82F44; font-weight:600;">QuoteCheckIt.com</strong></p>
+                            <p style="color:#666666; font-size:14px; margin:5px 0;">AI-Powered Quote Analysis Platform</p>
+                            <p style="margin-top:15px;">
+                                <a href="{{frontend_url}}" style="color:#D82F44; text-decoration:none;">Visit Dashboard</a> | 
+                                <a href="{{support_email}}" style="color:#D82F44; text-decoration:none;">Contact Support</a>
+                            </p>
+                            <p style="margin-top:15px; font-size:12px; color:#999999;">
+                                © {{current_year}} QuoteCheckIt.com. All rights reserved.
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+                
+            </td>
+        </tr>
+    </table>
+    
+    <!--[if mso | IE]>
+            </td>
+        </tr>
+    </table>
+    <![endif]-->
+</body>
+</html>
+

@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Verify Email - QuoteCheckIt.com</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --tw-inset-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
+        --tw-inset-ring-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.05);
+        --tw-ring-offset-shadow: 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+        --tw-ring-shadow: 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+        --tw-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+      }
+
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: white;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .container {
+        background: white;
+        border-radius: 15px;
+        box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+        padding: 40px;
+        width: 100%;
+        max-width: 450px;
+        text-align: center;
+        border: 1px solid #e5e7eb;
+      }
+
+      .logo {
+        background: #D82F44;
+        color: white;
+        padding: 30px 20px;
+        text-align: center;
+        margin: -40px -40px 30px -40px;
+        border-radius: 15px 15px 0 0;
+      }
+
+      .logo h1 {
+        color: white;
+        font-size: 28px;
+        font-weight: 600;
+        margin: 0 0 5px 0;
+      }
+
+      .logo p {
+        color: white;
+        font-size: 14px;
+        margin: 0;
+      }
+
+      .verification-info {
+        background: #f8f9fa;
+        border: 1px solid #e1e5e9;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 30px;
+        text-align: left;
+      }
+
+      .verification-info h4 {
+        color: #333;
+        font-size: 16px;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .verification-info p {
+        color: #666;
+        font-size: 14px;
+        line-height: 1.5;
+        margin-bottom: 15px;
+      }
+
+      .verification-info .icon {
+        color: #D82F44;
+        font-size: 18px;
+      }
+
+      .btn {
+        width: 100%;
+        padding: 14px;
+        background: #D82F44;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-bottom: 15px;
+        box-shadow: 0 4px 15px rgba(216, 47, 68, 0.3);
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(216, 47, 68, 0.4);
+        background: #c02a3d;
+      }
+
+      .btn:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .btn-secondary {
+        background: #6c757d;
+      }
+
+      .btn-secondary:hover {
+        background: #5a6268;
+      }
+
+      .loading {
+        display: none;
+        margin-top: 15px;
+      }
+
+      .spinner {
+        border: 3px solid #f3f3f3;
+        border-top: 3px solid #D82F44;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .alert {
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        display: none;
+      }
+
+      .alert-danger {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+      }
+
+      .alert-success {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+      }
+
+      .alert-info {
+        background: #d1ecf1;
+        color: #0c5460;
+        border: 1px solid #bee5eb;
+      }
+
+
+      .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Logo above the card -->
+    <div style="text-align: center; margin-bottom: 30px;">
+      <img src="/static/full_logo.svg" alt="QuoteCheckIt.com" style="height: 60px; max-width: 100%;">
+    </div>
+    
+    <div class="container">
+
+      <div id="alert" class="alert"></div>
+
+      <!-- Initial State -->
+      <div id="initialState">
+        <div class="verification-info">
+          <h4>
+            <i class="fas fa-envelope icon"></i>
+            Email Verification Required
+          </h4>
+          <p>
+            We've sent a verification link to your email address. Please check your inbox and click the verification button in the email to activate your account.
+          </p>
+          <p>
+            <strong>Note:</strong> The verification link will expire in 1 hour for security reasons.
+          </p>
+        </div>
+      </div>
+
+      <!-- Loading State -->
+      <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <p id="loadingText">Verifying email...</p>
+      </div>
+
+      <!-- Success State -->
+      <div id="successState" class="hidden">
+        <div class="verification-info">
+          <h4>
+            <i class="fas fa-check-circle icon" style="color: #28a745;"></i>
+            Email Verified Successfully!
+          </h4>
+          <p>
+            Your email address has been verified. You can now log in to your account.
+          </p>
+        </div>
+
+        <button class="btn" id="loginNowBtn">
+          <i class="fas fa-sign-in-alt"></i> Login Now
+        </button>
+      </div>
+
+      <!-- Failed Verification State -->
+      <div id="failedState" class="hidden">
+        <div class="verification-info">
+          <h4>
+            <i class="fas fa-exclamation-triangle icon" style="color: #dc3545;"></i>
+            Verification Failed
+          </h4>
+          <p>
+            The verification token is invalid or has expired. Please request a new verification email.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+
+      
+      // Configuration with relative URLs (no hardcoded backend URLs)
+      const VERIFY_ENDPOINT = '/api/auth/verify-email';
+      
+      // Frontend URLs for redirects based on role
+      const FRONTEND_URL = 'http://174.138.72.184:4567';
+      const VENDOR_FRONTEND_URL = 'http://174.138.72.184:4568'; // Different URL for vendors
+      const LOGIN_URL = `${FRONTEND_URL}/login`;
+      const VENDOR_LOGIN_URL = `${VENDOR_FRONTEND_URL}/vendor/login`;
+
+      // Get token and role from URL if present
+      const urlParams = new URLSearchParams(window.location.search);
+      const tokenFromUrl = urlParams.get('token');
+      const roleFromUrl = urlParams.get('role');
+      const emailFromUrl = urlParams.get('email'); // New: Get email from URL parameters
+
+      console.log('Page loaded with token:', tokenFromUrl, 'role:', roleFromUrl);
+
+      // Determine redirect URL based on role
+      function getRedirectUrl() {
+        if (roleFromUrl === 'VENDOR') {
+          return VENDOR_LOGIN_URL;
+        }
+        return LOGIN_URL;
+      }
+
+
+      // DOM Elements
+      const alert = document.getElementById('alert');
+      const initialState = document.getElementById('initialState');
+      const successState = document.getElementById('successState');
+      const failedState = document.getElementById('failedState');
+      const loading = document.getElementById('loading');
+      const loadingText = document.getElementById('loadingText');
+      const loginNowBtn = document.getElementById('loginNowBtn');
+
+      // If token is in URL, auto-verify
+      if (tokenFromUrl) {
+        console.log('🚀 Auto-verification triggered with token from URL');
+        verifyEmail(tokenFromUrl);
+      } else {
+        console.log('ℹ️ No token found in URL, showing initial state');
+        // Show initial state when no token is present
+        showInitialState();
+      }
+
+      // Verify email function
+      async function verifyEmail(token) {
+
+        
+        if (!token) {
+          showAlert('Please enter a verification token', 'danger');
+          return;
+        }
+
+        showLoading('Verifying email...');
+        hideAlert();
+
+        try {
+          const requestBody = { token };
+          const response = await fetch(`${VERIFY_ENDPOINT}`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(requestBody),
+          });
+
+
+          const data = await response.json();
+
+          if (response.ok) {
+            hideLoading();
+            showSuccess();
+          } else {
+            hideLoading();
+            showFailedState();
+          }
+        } catch (error) {
+
+          hideLoading();
+          showFailedState();
+        }
+      }
+
+
+
+      // Event listeners
+      loginNowBtn.addEventListener('click', function() {
+        window.location.href = getRedirectUrl();
+      });
+
+      // Utility functions
+      function showAlert(message, type) {
+        console.log(`📢 Showing alert: [${type}] ${message}`);
+        alert.textContent = message;
+        alert.className = `alert alert-${type}`;
+        alert.style.display = 'block';
+      }
+
+      function hideAlert() {
+        alert.style.display = 'none';
+      }
+
+      function showLoading(text) {
+        loadingText.textContent = text;
+        loading.style.display = 'block';
+        initialState.classList.add('hidden');
+        successState.classList.add('hidden');
+      }
+
+      function hideLoading() {
+        loading.style.display = 'none';
+      }
+
+      function showSuccess() {
+        successState.classList.remove('hidden');
+        initialState.classList.add('hidden');
+        loading.classList.add('hidden');
+        hideAlert();
+      }
+
+      function showFailedState() {
+        failedState.classList.remove('hidden');
+        initialState.classList.add('hidden');
+        loading.classList.add('hidden');
+        hideAlert();
+      }
+
+
+      // Show initial state function
+      function showInitialState() {
+        initialState.classList.remove('hidden');
+        successState.classList.add('hidden');
+        loading.classList.add('hidden');
+        hideAlert();
+      }
+    </script>
+  </body>
+</html>

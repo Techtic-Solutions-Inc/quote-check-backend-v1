@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription Flow Testing</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .header {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .section h3 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-right: 10px;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        button.secondary {
+            background-color: #95a5a6;
+        }
+        button.secondary:hover {
+            background-color: #7f8c8d;
+        }
+        button.success {
+            background-color: #27ae60;
+        }
+        button.success:hover {
+            background-color: #229954;
+        }
+        button.danger {
+            background-color: #e74c3c;
+        }
+        button.danger:hover {
+            background-color: #c0392b;
+        }
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 4px;
+            background-color: #ecf0f1;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        .plan-card {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+        .plan-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .plan-price {
+            font-size: 24px;
+            color: #e74c3c;
+            margin: 10px 0;
+        }
+        .plan-features {
+            color: #666;
+            margin: 10px 0;
+        }
+        .loading {
+            display: none;
+            text-align: center;
+            color: #666;
+        }
+        .hidden {
+            display: none;
+        }
+        .highlight {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-radius: 4px;
+            border-left: 4px solid #ffc107;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛒 Subscription Flow Testing</h1>
+            <p>Test subscription purchase and management with Stripe Customer Portal</p>
+        </div>
+
+        <!-- Authentication Section -->
+        <div class="section">
+            <h3>🔐 Authentication</h3>
+            <div class="form-group">
+                <label for="baseUrl">API Base URL:</label>
+                <input type="text" id="baseUrl" value="http://174.138.72.184:4545/api" placeholder="http://174.138.72.184:4545/api">
+            </div>
+            <div class="form-group">
+                <label for="authToken">JWT Token:</label>
+                <input type="text" id="authToken" placeholder="Enter your JWT token here">
+            </div>
+            <div class="form-group">
+                <label for="userRole">User Role:</label>
+                <select id="userRole">
+                    <option value="USER">Customer</option>
+                    <option value="VENDOR">Vendor</option>
+                </select>
+            </div>
+            <button onclick="testAuth()">Test Authentication</button>
+            <div id="authResult" class="result hidden"></div>
+        </div>
+
+        <!-- Plans Section -->
+        <div class="section">
+            <h3>📋 Available Plans</h3>
+            <button onclick="loadPlans()">Load Available Plans</button>
+            <div class="loading" id="plansLoading">Loading plans...</div>
+            <div id="plansResult"></div>
+        </div>
+
+        <!-- Checkout Section -->
+        <div class="section">
+            <h3>💳 Create Checkout Session (New Subscriptions Only)</h3>
+            <div class="highlight">
+                <strong>Note:</strong> Checkout is only for new subscriptions. If you already have an active subscription, use the Customer Portal below to manage it (upgrade, downgrade, cancel, etc.).
+            </div>
+            <div class="form-group">
+                <label for="priceId">Price ID:</label>
+                <input type="text" id="priceId" placeholder="Enter Stripe Price ID from above">
+            </div>
+            <div class="form-group">
+                <label for="successUrl">Success URL:</label>
+                <input type="text" id="successUrl" value="https://example.com/success" placeholder="Success redirect URL">
+            </div>
+            <div class="form-group">
+                <label for="cancelUrl">Cancel URL:</label>
+                <input type="text" id="cancelUrl" value="https://example.com/cancel" placeholder="Cancel redirect URL">
+            </div>
+            <button onclick="createCheckoutSession()">Create Checkout Session</button>
+            <div id="checkoutResult" class="result hidden"></div>
+        </div>
+
+        <!-- Customer Portal Section -->
+        <div class="section">
+            <h3>🎛️ Stripe Customer Portal</h3>
+            <div class="highlight">
+                <strong>✨ Recommended Way to Manage Subscriptions</strong>
+                <p>The Customer Portal is a secure, Stripe-hosted page where users can:</p>
+                <ul>
+                    <li>✅ Upgrade or downgrade plans</li>
+                    <li>✅ Cancel subscriptions (immediately or at period end)</li>
+                    <li>✅ Reactivate canceled subscriptions</li>
+                    <li>✅ Update payment methods</li>
+                    <li>✅ View billing history and invoices</li>
+                    <li>✅ Download receipts</li>
+                </ul>
+            </div>
+            <div class="form-group">
+                <label for="returnUrl">Return URL (after portal):</label>
+                <input type="text" id="returnUrl" value="http://174.138.72.184:4557/" placeholder="URL to return to after portal">
+            </div>
+            <button class="success" onclick="openCustomerPortal()">🎛️ Open Customer Portal</button>
+            <div id="portalResult" class="result hidden"></div>
+        </div>
+
+        <!-- Webhook Testing Section -->
+        <div class="section">
+            <h3>🔗 Webhook Testing</h3>
+            <p>Webhook URL: <code>POST {baseUrl}/webhooks/stripe</code></p>
+            <p>Use Stripe CLI to forward webhooks to your local server:</p>
+            <textarea readonly rows="10" style="font-family: monospace; font-size: 12px;">
+# Test webhook events with Stripe CLI:
+stripe listen --forward-to 174.138.72.184:4545/api/webhooks/stripe
+
+# Test specific events:
+stripe trigger checkout.session.completed
+stripe trigger customer.subscription.created
+stripe trigger customer.subscription.updated
+stripe trigger customer.subscription.deleted
+stripe trigger invoice.payment_succeeded
+            </textarea>
+        </div>
+
+        <!-- Current Subscription Section -->
+        <div class="section">
+            <h3>📊 Current Subscription</h3>
+            <button onclick="getCurrentSubscription()">Get Current Subscription</button>
+            <div class="loading" id="subscriptionLoading">Loading subscription...</div>
+            <div id="subscriptionResult" class="result hidden"></div>
+        </div>
+
+        <!-- Cancel Scheduled Downgrade Section -->
+        <div class="section">
+            <h3>🔄 Cancel Scheduled Downgrade</h3>
+            <div class="highlight">
+                <strong>ℹ️ About This Feature:</strong>
+                <p>If you've scheduled a downgrade to a lower plan, you can cancel it before it takes effect at the end of your current billing period. This will keep you on your current plan.</p>
+                <p><strong>Note:</strong> This only works if you have a pending downgrade scheduled. If you don't have any pending changes, you'll receive an error message.</p>
+            </div>
+            <button class="danger" onclick="cancelScheduledDowngrade()">❌ Cancel Scheduled Downgrade</button>
+            <div class="loading" id="cancelDowngradeLoading">Processing...</div>
+            <div id="cancelDowngradeResult" class="result hidden"></div>
+        </div>
+
+        <!-- Instructions Section -->
+        <div class="section">
+            <h3>📖 Testing Instructions</h3>
+            <ol>
+                <li><strong>Setup:</strong> Enter your API base URL and JWT token above</li>
+                <li><strong>View Plans:</strong> Click "Load Available Plans" to see available subscription plans</li>
+                <li><strong>New Subscription:</strong> 
+                    <ul>
+                        <li>Copy a Price ID from the plans list</li>
+                        <li>Create a checkout session</li>
+                        <li>Complete payment using test card: <code>4242 4242 4242 4242</code></li>
+                    </ul>
+                </li>
+                <li><strong>Manage Subscription:</strong>
+                    <ul>
+                        <li>Click "Open Customer Portal" to access the Stripe-hosted management page</li>
+                        <li>Test upgrading, downgrading, canceling, or updating payment methods</li>
+                        <li>All changes sync automatically via webhooks</li>
+                    </ul>
+                </li>
+                <li><strong>Cancel Scheduled Downgrade:</strong>
+                    <ul>
+                        <li>First, schedule a downgrade using the Customer Portal (e.g., Premium → Free)</li>
+                        <li>The downgrade will be scheduled to take effect at the end of your billing period</li>
+                        <li>Click "Cancel Scheduled Downgrade" to cancel it and keep your current plan</li>
+                        <li>If no downgrade is scheduled, you'll see an error message</li>
+                    </ul>
+                </li>
+                <li><strong>Verify:</strong> Use "Get Current Subscription" to see the updated subscription details</li>
+            </ol>
+            
+            <h4>Test Cards:</h4>
+            <ul>
+                <li><code>4242 4242 4242 4242</code> - Successful payment</li>
+                <li><code>4000 0000 0000 0002</code> - Card declined</li>
+                <li><code>4000 0000 0000 9995</code> - Insufficient funds</li>
+                <li>Any future expiry date and any 3-digit CVC</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        const getBaseUrl = () => document.getElementById('baseUrl').value;
+        const getToken = () => document.getElementById('authToken').value;
+
+        async function apiCall(endpoint, method = 'GET', body = null) {
+            const url = `${getBaseUrl()}${endpoint}`;
+            const token = getToken();
+            
+            if (!token) {
+                return { success: false, error: 'Please enter JWT token first' };
+            }
+            
+            const options = {
+                method,
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                }
+            };
+            
+            if (body) {
+                options.body = JSON.stringify(body);
+            }
+
+            try {
+                const response = await fetch(url, options);
+                
+                // Check if response has content
+                const contentType = response.headers.get('content-type');
+                if (!contentType || !contentType.includes('application/json')) {
+                    return { 
+                        success: false, 
+                        error: `Server returned non-JSON response. Status: ${response.status}`,
+                        status: response.status 
+                    };
+                }
+                
+                const text = await response.text();
+                if (!text) {
+                    return { 
+                        success: false, 
+                        error: 'Server returned empty response',
+                        status: response.status 
+                    };
+                }
+                
+                const data = JSON.parse(text);
+                return { success: response.ok, data, status: response.status };
+            } catch (error) {
+                return { success: false, error: error.message };
+            }
+        }
+
+        function showResult(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            element.className = `result ${type}`;
+            element.innerHTML = typeof message === 'object' ? 
+                `<pre>${JSON.stringify(message, null, 2)}</pre>` : message;
+            element.classList.remove('hidden');
+        }
+
+        async function testAuth() {
+            const token = getToken();
+            if (!token) {
+                showResult('authResult', '❌ Please enter a JWT token first', 'error');
+                return;
+            }
+            
+            const result = await apiCall('/subscription/current');
+            if (result.success) {
+                showResult('authResult', '✅ Authentication successful!<br><br>Token is valid and working.', 'success');
+            } else {
+                const errorMsg = result.error || result.data?.message || 'Unknown error';
+                showResult('authResult', 
+                    `❌ Authentication failed: ${errorMsg}<br><br>
+                    <strong>Status:</strong> ${result.status}<br>
+                    <strong>Tip:</strong> Make sure your token is valid and not expired.`, 
+                    'error'
+                );
+            }
+        }
+
+        async function loadPlans() {
+            document.getElementById('plansLoading').style.display = 'block';
+            const result = await apiCall('/subscription/plans');
+            document.getElementById('plansLoading').style.display = 'none';
+
+            if (result.success) {
+                // Handle the wrapped response format
+                const plans = result.data?.data || [];
+                
+                if (plans.length === 0) {
+                    showResult('plansResult', 'No plans available. Please create plans in admin panel first.', 'info');
+                    return;
+                }
+                
+                let html = '<div style="margin-top: 15px;">';
+                
+                plans.forEach(plan => {
+                    html += `
+                        <div class="plan-card">
+                            <div class="plan-name">${plan.name}</div>
+                            <div class="plan-price">$${plan.unit_amount_decimal} / ${plan.recurring_interval}</div>
+                            <div class="plan-features">
+                                <strong>Features:</strong>
+                                <ul>
+                                    <li>Quote Uploads: ${plan.quote_uploads_count}</li>
+                                    <li>Type: ${plan.type}</li>
+                                    <li>Currency: ${plan.currency.toUpperCase()}</li>
+                                </ul>
+                            </div>
+                            <div><strong>Price ID:</strong> <code>${plan.price_id}</code></div>
+                            <button onclick="document.getElementById('priceId').value='${plan.price_id}'">Use This Plan</button>
+                        </div>
+                    `;
+                });
+                
+                html += '</div>';
+                document.getElementById('plansResult').innerHTML = html;
+            } else {
+                const errorMsg = result.error || result.data?.message || 'Unknown error';
+                showResult('plansResult', 
+                    `❌ Error loading plans: ${errorMsg}<br><br>
+                    <strong>Debug Info:</strong><br>
+                    Status: ${result.status || 'unknown'}<br>
+                    Response: <pre>${JSON.stringify(result, null, 2)}</pre>`, 
+                    'error'
+                );
+            }
+        }
+
+        async function createCheckoutSession() {
+            const priceId = document.getElementById('priceId').value;
+            const successUrl = document.getElementById('successUrl').value;
+            const cancelUrl = document.getElementById('cancelUrl').value;
+
+            if (!priceId) {
+                showResult('checkoutResult', 'Please enter a Price ID', 'error');
+                return;
+            }
+
+            const result = await apiCall(`/subscription/checkout/${priceId}`, 'POST', {
+                success_url: successUrl,
+                cancel_url: cancelUrl
+            });
+
+            if (result.success && result.data.data) {
+                const sessionUrl = result.data.data.session_url;
+                showResult('checkoutResult', 
+                    `✅ Checkout session created!<br><br>
+                    <strong>Session ID:</strong> ${result.data.data.session_id}<br><br>
+                    <a href="${sessionUrl}" target="_blank" style="color: #3498db; font-weight: bold;">
+                        🔗 Open Checkout Page
+                    </a>`, 
+                    'success'
+                );
+            } else {
+                showResult('checkoutResult', 
+                    `❌ Error: ${result.data.message || result.error}`, 
+                    'error'
+                );
+            }
+        }
+
+        async function openCustomerPortal() {
+            const returnUrl = document.getElementById('returnUrl').value;
+
+            const result = await apiCall('/subscription/customer-portal', 'POST', {
+                return_url: returnUrl
+            });
+
+            if (result.success && result.data.data) {
+                const portalUrl = result.data.data.portal_url;
+                showResult('portalResult', 
+                    `✅ Customer Portal session created!<br><br>
+                    <strong>Redirecting to Stripe Customer Portal...</strong><br><br>
+                    <a href="${portalUrl}" target="_blank" style="color: #3498db; font-weight: bold;">
+                        🎛️ Open Customer Portal
+                    </a>`, 
+                    'success'
+                );
+                
+                // Redirect to portal after 2 seconds
+                setTimeout(() => {
+                    window.location.href = portalUrl;
+                }, 2000);
+            } else {
+                showResult('portalResult', 
+                    `❌ Error: ${result.data.message || result.error}<br><br>
+                    <small>Note: You need an active subscription to access the Customer Portal. Create one using the checkout flow above first.</small>`, 
+                    'error'
+                );
+            }
+        }
+
+        async function getCurrentSubscription() {
+            document.getElementById('subscriptionLoading').style.display = 'block';
+            const result = await apiCall('/subscription/current');
+            document.getElementById('subscriptionLoading').style.display = 'none';
+
+            if (result.success && result.data?.data) {
+                const sub = result.data.data.subscription;
+                const plan = result.data.data.plan;
+                
+                let html = `
+                    <div class="plan-card">
+                        <div class="plan-name">Current Subscription</div>
+                        <div><strong>Status:</strong> ${sub.status}</div>
+                        <div><strong>Price:</strong> $${(sub.price / 100).toFixed(2)}</div>
+                        <div><strong>Currency:</strong> ${sub.currency.toUpperCase()}</div>
+                        <div><strong>Type:</strong> ${sub.type}</div>
+                        <div><strong>Period Start:</strong> ${new Date(sub.current_period_start).toLocaleDateString()}</div>
+                        <div><strong>Period End:</strong> ${new Date(sub.current_period_end).toLocaleDateString()}</div>
+                        <div><strong>Cancel at Period End:</strong> ${sub.cancel_at_period_end ? 'Yes' : 'No'}</div>
+                `;
+                
+                if (plan) {
+                    html += `
+                        <hr>
+                        <div><strong>Plan Name:</strong> ${plan.name}</div>
+                        <div><strong>Plan Description:</strong> ${plan.description}</div>
+                        <div><strong>Quote Uploads:</strong> ${plan.quote_uploads_count}</div>
+                    `;
+                }
+                
+                html += '</div>';
+                showResult('subscriptionResult', html, 'success');
+            } else {
+                showResult('subscriptionResult', 
+                    `No active subscription found.<br><br>
+                    <small>Create a subscription using the checkout flow above, or you may have a free plan.</small>`, 
+                    'info'
+                );
+            }
+        }
+
+        async function cancelScheduledDowngrade() {
+            if (!confirm('Are you sure you want to cancel your scheduled downgrade? You will keep your current plan.')) {
+                return;
+            }
+
+            document.getElementById('cancelDowngradeLoading').style.display = 'block';
+            const result = await apiCall('/subscription/cancel-downgrade', 'POST');
+            document.getElementById('cancelDowngradeLoading').style.display = 'none';
+
+            if (result.success && result.data) {
+                const message = result.data.message || 'Your scheduled downgrade has been canceled successfully!';
+                const subscription = result.data.data;
+                
+                let html = `✅ ${message}<br><br>`;
+                
+                if (subscription) {
+                    html += `
+                        <div class="plan-card">
+                            <div><strong>Subscription Status:</strong> ${subscription.status}</div>
+                            <div><strong>Current Plan:</strong> ${subscription.type}</div>
+                            <div><strong>Price:</strong> $${(subscription.price / 100).toFixed(2)}</div>
+                            <div><strong>Next Billing Date:</strong> ${new Date(subscription.current_period_end).toLocaleDateString()}</div>
+                        </div>
+                        <br>
+                        <small>✨ You will continue with your current plan at the next billing date.</small>
+                    `;
+                }
+                
+                showResult('cancelDowngradeResult', html, 'success');
+            } else {
+                const errorMsg = result.data?.message || result.error || 'Unknown error';
+                
+                let html = `❌ Error: ${errorMsg}<br><br>`;
+                
+                if (errorMsg.includes('No scheduled downgrade')) {
+                    html += `
+                        <small>
+                            <strong>💡 This means:</strong><br>
+                            • You don't have any pending downgrade scheduled<br>
+                            • Your subscription is not scheduled to change at the end of the current period<br>
+                            • To schedule a downgrade, use the Stripe Customer Portal above
+                        </small>
+                    `;
+                }
+                
+                showResult('cancelDowngradeResult', html, 'error');
+            }
+        }
+    </script>
+</body>
+</html>
